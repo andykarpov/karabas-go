@@ -201,6 +201,7 @@ FPGA cores:
 - Ocean-240 Core (Океан-240.2: written from the schematic of the replica; 240.2 / Turbo / Test models, the RAM disk kept on the SD card, tape .wav, the serial port on USB): https://github.com/andykarpov/karabas-go-core-ocean240
 - Sega Master System / Game Gear / SG-1000 / SC-3000 Core (the MiSTer core; FM sound, the SK-1100 keyboard, saves on the SD card; needs the firmware 26112702+): https://github.com/andykarpov/karabas-go-core-sms
 - Game Boy / Game Boy Color Core (the MiSTer core; all mappers, saves and the MBC3 clock on the SD card, DMG palettes, GBC colour correction; 800x600): https://github.com/andykarpov/karabas-go-core-gameboy
+- Colour Maximite Core (the original MMBasic 4.5 on a VexRiscv soft CPU; drive A: and an SD card image, the board clock, sound, the USB serial console; MMBasic © Geoff Graham): https://github.com/andykarpov/karabas-go-core-maximite
 
 The firmware: https://github.com/andykarpov/karabas-go-firmware
 
