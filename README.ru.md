@@ -197,6 +197,7 @@ Mini G. В этом репозитории лежит всё, что запис�
 - Океан-240.2 (по схеме реплики; модели 240.2 / Turbo / Test, электронный диск на SD-карте, лента .wav, последовательный порт на USB): https://github.com/andykarpov/karabas-go-core-ocean240
 - Game Boy / Game Boy Color (ядро MiSTer; все мапперы, сохранения и часы MBC3 на SD-карте, палитры DMG, коррекция цвета GBC; 800x600): https://github.com/andykarpov/karabas-go-core-gameboy
 - Colour Maximite (оригинальный MMBasic 4.5 на софт-процессоре VexRiscv; диск A: и образ SD-карты, часы платы, звук, консоль по USB; MMBasic © Geoff Graham): https://github.com/andykarpov/karabas-go-core-maximite
+- Project Oberon (Вирт / Гуткнехт, Revised Edition 2013: рабочая станция на RISC5, 1024x768 монохромный, мышь, файловая система Oberon в образе на SD-карте (`oberon-disk.zip` в его релизах), RS-232 по USB): https://github.com/andykarpov/karabas-go-core-oberon
 
 Прошивка: https://github.com/andykarpov/karabas-go-firmware
 
