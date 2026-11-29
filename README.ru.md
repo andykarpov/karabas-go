@@ -198,6 +198,7 @@ Mini G. В этом репозитории лежит всё, что запис�
 - Game Boy / Game Boy Color (ядро MiSTer; все мапперы, сохранения и часы MBC3 на SD-карте, палитры DMG, коррекция цвета GBC; 800x600): https://github.com/andykarpov/karabas-go-core-gameboy
 - Colour Maximite (оригинальный MMBasic 4.5 на софт-процессоре VexRiscv; диск A: и образ SD-карты, часы платы, звук, консоль по USB; MMBasic © Geoff Graham): https://github.com/andykarpov/karabas-go-core-maximite
 - Project Oberon (Вирт / Гуткнехт, Revised Edition 2013: рабочая станция на RISC5, 1024x768 монохромный, мышь, файловая система Oberon в образе на SD-карте (`oberon-disk.zip` в его релизах), RS-232 по USB): https://github.com/andykarpov/karabas-go-core-oberon
+- SAM Coupé (ядро MiSTer: 512 КБ + 4 МБ, турбо до 24 МГц, два дисковода с образами MGT / IMG / EDSK на SD-карте, SAA1099, свободный SID, мышь, MIDI-выход; ПЗУ 3.0 встроено с разрешения Dr Andy Wright): https://github.com/andykarpov/karabas-go-core-samcoupe
 
 Прошивка: https://github.com/andykarpov/karabas-go-firmware
 

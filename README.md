@@ -203,6 +203,7 @@ FPGA cores:
 - Game Boy / Game Boy Color Core (the MiSTer core; all mappers, saves and the MBC3 clock on the SD card, DMG palettes, GBC colour correction; 800x600): https://github.com/andykarpov/karabas-go-core-gameboy
 - Colour Maximite Core (the original MMBasic 4.5 on a VexRiscv soft CPU; drive A: and an SD card image, the board clock, sound, the USB serial console; MMBasic © Geoff Graham): https://github.com/andykarpov/karabas-go-core-maximite
 - Project Oberon Core (Wirth / Gutknecht, Revised Edition 2013: the RISC5 workstation, 1024x768 monochrome, mouse, the Oberon file system in an image on the SD card (`oberon-disk.zip` of its releases), RS-232 on USB): https://github.com/andykarpov/karabas-go-core-oberon
+- SAM Coupé Core (the MiSTer core: 512 KB + 4 MB, turbo up to 24 MHz, two drives with MGT / IMG / EDSK images on the SD card, SAA1099, a free SID, mouse, MIDI out; ROM 3.0 built in with the permission of Dr Andy Wright): https://github.com/andykarpov/karabas-go-core-samcoupe
 
 The firmware: https://github.com/andykarpov/karabas-go-firmware
 
