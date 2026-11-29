@@ -199,6 +199,7 @@ Mini G. В этом репозитории лежит всё, что запис�
 - Colour Maximite (оригинальный MMBasic 4.5 на софт-процессоре VexRiscv; диск A: и образ SD-карты, часы платы, звук, консоль по USB; MMBasic © Geoff Graham): https://github.com/andykarpov/karabas-go-core-maximite
 - Project Oberon (Вирт / Гуткнехт, Revised Edition 2013: рабочая станция на RISC5, 1024x768 монохромный, мышь, файловая система Oberon в образе на SD-карте (`oberon-disk.zip` в его релизах), RS-232 по USB): https://github.com/andykarpov/karabas-go-core-oberon
 - SAM Coupé (ядро MiSTer: 512 КБ + 4 МБ, турбо до 24 МГц, два дисковода с образами MGT / IMG / EDSK на SD-карте, SAA1099, свободный SID, мышь, MIDI-выход; ПЗУ 3.0 встроено с разрешения Dr Andy Wright): https://github.com/andykarpov/karabas-go-core-samcoupe
+- Commander X16 (vinej/X16_Mister + оригинальная VERA: 65C816 или 65C02 на 8 МГц, 2 МБ банковой RAM, YM2151 + PSG / PCM, SD-карта в слоте платы или файлом-образом, картриджи `.crt` / `.bin`, NVRAM в файле, MIDI-выход; свой `rom.bin` из x16-rom в `/x16`): https://github.com/andykarpov/karabas-go-core-x16
 
 Прошивка: https://github.com/andykarpov/karabas-go-firmware
 
