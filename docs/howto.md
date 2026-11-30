@@ -160,7 +160,7 @@ It registers the same extensions as `FTVIEW.WMF`: copy it into the `WC` folder o
 
 `software/ESPPLAY.WMF` is a Wild Commander plugin that plays MP3, WAV, Ogg Vorbis, FLAC, AAC and M4A,
 play lists (M3U, M3U8, PLS) and internet radio from them on the ESP32-S3 of the Mini G shield,
-version 1.1.1
+version 1.2.0
 ([sources, releases and the manual](https://github.com/andykarpov/espplay-wmf)). It needs the
 ESP firmware of `firmware/esp32-s3/` above. Without it, the plugin says that the ESP has no player.
 
@@ -168,8 +168,10 @@ ESP firmware of `firmware/esp32-s3/` above. Without it, the plugin says that the
 - Add `ESPPLAY.WMF` at the top of the `[PLUGINS]` section of `WC/wc.ini`, before other plugins
   that open MP3 or WAV (`GSPLAYER.WMF`).
 - Enter on a `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.m3u`, `.m3u8` or `.pls` file plays it.
-- A play list plays its entries (paths relative to the list); an `http://` / `https://` entry is a
-  radio station, read by the ESP over Wi-Fi. If the ESP is not on Wi-Fi, the plugin joins the network
+- A play list plays its entries (paths relative to the list); an `http://` / `https://` entry is read
+  by the ESP over Wi-Fi: a file of known size (an MP3 on a web server) plays with its length and seek
+  (HTTP Range; a server without ranges plays it without seek), a stream without a size is a radio
+  station. If the ESP is not on Wi-Fi, the plugin joins the network
   saved by `gopher_esp32.spg` (`[zifi32]` `ssid=` / `password=` of `/zifi/gopher.ini`).
 - Keys:
   - Space: next file (in a play list: next entry);
