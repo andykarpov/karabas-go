@@ -201,6 +201,7 @@ Mini G. В этом репозитории лежит всё, что запис�
 - SAM Coupé (ядро MiSTer: 512 КБ + 4 МБ, турбо до 24 МГц, два дисковода с образами MGT / IMG / EDSK на SD-карте, SAA1099, свободный SID, мышь, MIDI-выход; ПЗУ 3.0 встроено с разрешения Dr Andy Wright): https://github.com/andykarpov/karabas-go-core-samcoupe
 - Commander X16 (vinej/X16_Mister + оригинальная VERA: 65C816 или 65C02 на 8 МГц, 2 МБ банковой RAM, YM2151 + PSG / PCM, SD-карта в слоте платы или файлом-образом, картриджи `.crt` / `.bin`, NVRAM в файле, MIDI-выход; свой `rom.bin` из x16-rom в `/x16`): https://github.com/andykarpov/karabas-go-core-x16
 - Sharp MZ (SharpMZ_MiSTer, Philip Smart и Alan Steremberg; два файла: `sharpmz700.kg` — MZ-700 / 800 / 1500 с двумя дисководами, Quick Disk и Unicard (файлы SD-карты из `software/unicard`, скопируйте папку в корень карты), `sharpmz80.kg` — MZ-80K / 80C / 80A / 1200 / 80B / 2000 с двумя дисководами и образами лент; ПЗУ встроены): https://github.com/andykarpov/karabas-go-core-sharpmz
+- Linux (настоящий Linux 6.12 с MMU на софт-процессоре VexRiscv: OpenSBI, buildroot с busybox, текстовая консоль на экране и по USB, корневая файловая система в образе на SD-карте, часы платы; `linux.img` и `root.img` из релиза ядра — в `/linux`): https://github.com/andykarpov/karabas-go-core-linux
 
 Прошивка: https://github.com/andykarpov/karabas-go-firmware
 
