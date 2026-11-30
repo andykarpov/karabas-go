@@ -24,6 +24,7 @@
         {"file": "gameboy.kg",   "repo": "andykarpov/karabas-go-core-gameboy",    "branch": "master",  "path": "src/gameboy.kg"},
         {"file": "boardtest.kg", "repo": "andykarpov/karabas-go-core-boardtest",  "branch": "master",  "path": "src/boardtest.kg"},
         {"file": "boot.kg",      "repo": "andykarpov/karabas-go-core-menu",       "branch": "master",  "path": "src/boot.kg"},
+        {"file": "linux.kg",     "repo": "andykarpov/karabas-go-core-linux",      "release": "linux.kg"},
         {"file": "macplus.kg",   "repo": "andykarpov/karabas-go-core-macplus",    "branch": "master",  "path": "src/macplus.kg"},
         {"file": "musicplayer.kg", "repo": "xdemax/karabas-go-core-player",      "release": "musicplayer.kg"},
         {"file": "maximite.kg",  "repo": "andykarpov/karabas-go-core-maximite",   "branch": "master",  "path": "src/maximite.kg"},
