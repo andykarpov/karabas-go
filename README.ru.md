@@ -64,7 +64,7 @@ Mini G. В этом репозитории лежит всё, что запис�
 | --- | --- |
 | `cores/` | ядра, `*.kg` (один файл для всех плат) |
 | `firmware/` | прошивка RP2040 для каждой платы; `esp32-s3/` — прошивка ESP32-S3 шилда Mini G |
-| `software/` | дополнительные файлы для ядер (`TBBLUE.FW` для ZX Next, `esxdos/NMI.SYS` браузера Bob Fossil, `esxdos/RTC.SYS`, плагины) |
+| `software/` | дополнительные файлы для ядер (`TBBLUE.FW` для ZX Next, `esxdos/NMI.SYS` браузера Bob Fossil, `esxdos/RTC.SYS`, плагины, `unicard/` — Unicard Manager для ядра Sharp MZ) |
 | `docs/go/`, `docs/mini/` | схемы (PDF), интерактивные BOM, рендеры; `docs/mini/revF_mod.md` — доработка тактирования FT812 на Mini rev.C, D, F; `docs/mini/revG2_mod.md` — доработка ~CS SDRAM на rev.G2 |
 | `pcb/go/`, `pcb/mini/` | гербер-файлы каждой ревизии, `PCB_CHANGELOG.md` |
 | `case/go/`, `case/mini/` | 3D-модели корпусов |
@@ -200,6 +200,7 @@ Mini G. В этом репозитории лежит всё, что запис�
 - Project Oberon (Вирт / Гуткнехт, Revised Edition 2013: рабочая станция на RISC5, 1024x768 монохромный, мышь, файловая система Oberon в образе на SD-карте (`oberon-disk.zip` в его релизах), RS-232 по USB): https://github.com/andykarpov/karabas-go-core-oberon
 - SAM Coupé (ядро MiSTer: 512 КБ + 4 МБ, турбо до 24 МГц, два дисковода с образами MGT / IMG / EDSK на SD-карте, SAA1099, свободный SID, мышь, MIDI-выход; ПЗУ 3.0 встроено с разрешения Dr Andy Wright): https://github.com/andykarpov/karabas-go-core-samcoupe
 - Commander X16 (vinej/X16_Mister + оригинальная VERA: 65C816 или 65C02 на 8 МГц, 2 МБ банковой RAM, YM2151 + PSG / PCM, SD-карта в слоте платы или файлом-образом, картриджи `.crt` / `.bin`, NVRAM в файле, MIDI-выход; свой `rom.bin` из x16-rom в `/x16`): https://github.com/andykarpov/karabas-go-core-x16
+- Sharp MZ (SharpMZ_MiSTer, Philip Smart и Alan Steremberg; два файла: `sharpmz700.kg` — MZ-700 / 800 / 1500 с двумя дисководами, Quick Disk и Unicard (файлы SD-карты из `software/unicard`, скопируйте папку в корень карты), `sharpmz80.kg` — MZ-80K / 80C / 80A / 1200 / 80B / 2000 с двумя дисководами и образами лент; ПЗУ встроены): https://github.com/andykarpov/karabas-go-core-sharpmz
 
 Прошивка: https://github.com/andykarpov/karabas-go-firmware
 
