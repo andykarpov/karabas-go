@@ -43,13 +43,13 @@ Read the manual of each core about what goes onto SD card #2.
   several, give the port: `flash.bat COM5`, `./flash.sh /dev/ttyACM1`
 - After a successful flash, remove the JP11 jumper, disconnect both USB-C cables
 
-The firmware in `firmware/esp32-s3/` (2026-11-30) is ZiFi32 of the fork of Alex Korochinskiy
+The firmware in `firmware/esp32-s3/` (2026-11-30, second build) is ZiFi32 of the fork of Alex Korochinskiy
 ([git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-),
 based on tslabs/zx-evo `pentevo/esp32`), `main`
 [146e27a](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/146e27a) with our PRs #1-#5
-merged and PR #6 on top (branch
-[`karabas/tls-cross-signed`](https://git.alexkorochinskiy.ru/andykarpov/ZIFI32--ESP32-/src/branch/karabas/tls-cross-signed)
-9a944f6), built with ESP-IDF v6.1 and the Doom options of its `src/DOOM-HARDWARE-BUILD.md`.
+merged and PRs #6 and #7 on top (branch
+[`karabas/release`](https://git.alexkorochinskiy.ru/andykarpov/ZIFI32--ESP32-/src/branch/karabas/release)
+376af8b), built with ESP-IDF v6.1 and the Doom options of its `src/DOOM-HARDWARE-BUILD.md`.
 The fork adds an SMB2/3 share of the SD card of the machine (served by its Wild Commander plugin
 `smbvfs.wmf`, not published yet),
 AT commands on the UART (ESP8266 ZiFi compatibility), MOD / S3M in the tracker, an OPL MUS player and
@@ -72,7 +72,10 @@ Doom services (see its README). Our PRs:
 - [#6](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/pulls/6): HTTPS of sites with Google Trust
   Services certificates (Cloudflare, api.audius.co): their chain ends in GTS Root R4 cross-signed by
   GlobalSign Root CA R1, which is no longer in the certificate bundle; cross-signed chains are now
-  verified up to GTS Root R4.
+  verified up to GTS Root R4;
+- [#7](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/pulls/7): no other connection opened while
+  an audio stream played (lists and covers of a player failed, HTTP_GET #B2): 32 Wi-Fi RX buffers
+  instead of 16 (the TCP window is 16 segments; a slowly read stream held all of them).
 
 The same fixes for the tslabs firmware are upstream PRs [tslabs/zx-evo#94](https://github.com/tslabs/zx-evo/pull/94),
 [#96](https://github.com/tslabs/zx-evo/pull/96), [#97](https://github.com/tslabs/zx-evo/pull/97) and
