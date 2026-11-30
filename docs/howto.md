@@ -187,6 +187,32 @@ into `/downloads/YYYY_MM_DD/` (file times from the board clock), plays PT3, PT2,
 background, and shows `.scr`, multicolour, gigascreen and `.bmp` pictures (S = slide show).
 Settings and bookmarks live in `/zifi/gopher.ini` and `/zifi/bookmarks.txt`.
 
+## TS-Conf: the Audius client karabas_audius.spg (Mini G)
+
+`software/karabas_audius.spg` is our unofficial client of the music service [Audius](https://audius.co)
+for TS-Conf, version 1.0.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
+It shows the trending tracks (week, month, all time, by genre), searches (Latin and Cyrillic), lists
+the tracks of an artist, shows the covers and plays the tracks. The picture is on the FT812 (640x480),
+the network and the sound are on the ESP32-S3.
+
+- It needs the ESP firmware of `firmware/esp32-s3/` above (2026-11-30 or newer). With older builds,
+  part of the Audius hosts do not open, and nothing loads while a track plays.
+- It joins the network of `/zifi/gopher.ini` (`[zifi32]` `ssid=` / `password=`, written by the
+  Gopher browser) on SD card #1 or #2.
+- Copy it to the SD card and start it from Wild Commander.
+- Keys:
+  - F1 / F2 / F3: trending, search, genres;
+  - Enter: play;
+  - Tab: the playing screen;
+  - Space: pause;
+  - +/-: volume;
+  - Left / Right: previous / next track;
+  - A: the artist's tracks;
+  - T: the period of the trending;
+  - Esc: back.
+- Using it means using the Audius API: see the [Audius API Terms](https://audius.co/legal/api-terms)
+  and [Privacy Policy](https://audius.co/legal/privacy-policy).
+
 ## Mini rev.C, D, F: the FT812 clock mod
 
 The cores that use the FT812 (boot, tsconf) need the hardware mod of
