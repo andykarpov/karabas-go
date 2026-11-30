@@ -64,7 +64,7 @@ with these cores:
 | --- | --- |
 | `cores/` | the cores, `*.kg` (one file for all the boards) |
 | `firmware/` | the RP2040 firmware of each board; `esp32-s3/` the ESP32-S3 of the Mini G shield |
-| `software/` | extra files for the cores (`TBBLUE.FW` of ZX Next, `esxdos/NMI.SYS` of the Bob Fossil browser, `esxdos/RTC.SYS`, plugins, the Gopher browsers `karabas_gopher.spg` and `gopher_esp32.spg` for TS-Conf, `ESPPLAY.WMF` the MP3 / WAV / Ogg / FLAC player on the ESP32 of the Mini G, `FTVIEW32.WMF` the FT812 viewer with the AVI player) |
+| `software/` | extra files for the cores (`TBBLUE.FW` of ZX Next, `esxdos/NMI.SYS` of the Bob Fossil browser, `esxdos/RTC.SYS`, plugins, the Gopher browsers `karabas_gopher.spg` and `gopher_esp32.spg` for TS-Conf, `ESPPLAY.WMF` the MP3 / WAV / Ogg / FLAC player on the ESP32 of the Mini G, `FTVIEW32.WMF` the FT812 viewer with the AVI player, `unicard/` the Unicard Manager of the Sharp MZ core) |
 | `docs/go/`, `docs/mini/` | schematics (PDF), interactive BOMs, renders; `docs/mini/revF_mod.md` the FT812 clock mod of Mini rev.C, D, F; `docs/mini/revG2_mod.md` the SDRAM ~CS mod of rev.G2 |
 | `pcb/go/`, `pcb/mini/` | gerbers of each revision, `PCB_CHANGELOG.md` |
 | `case/go/`, `case/mini/` | 3D enclosure models |
@@ -205,6 +205,7 @@ FPGA cores:
 - Project Oberon Core (Wirth / Gutknecht, Revised Edition 2013: the RISC5 workstation, 1024x768 monochrome, mouse, the Oberon file system in an image on the SD card (`oberon-disk.zip` of its releases), RS-232 on USB): https://github.com/andykarpov/karabas-go-core-oberon
 - SAM Coupé Core (the MiSTer core: 512 KB + 4 MB, turbo up to 24 MHz, two drives with MGT / IMG / EDSK images on the SD card, SAA1099, a free SID, mouse, MIDI out; ROM 3.0 built in with the permission of Dr Andy Wright): https://github.com/andykarpov/karabas-go-core-samcoupe
 - Commander X16 Core (vinej/X16_Mister + the original VERA: 65C816 or 65C02 at 8 MHz, 2 MB banked RAM, YM2151 + PSG / PCM, the SD card in the board slot or as an image file, cartridges `.crt` / `.bin`, the NVRAM in a file, MIDI out; bring your own `rom.bin` of x16-rom in `/x16`): https://github.com/andykarpov/karabas-go-core-x16
+- Sharp MZ Core (SharpMZ_MiSTer by Philip Smart and Alan Steremberg; two files: `sharpmz700.kg` MZ-700 / 800 / 1500 with two floppy drives, the Quick Disk and the Unicard (the SD card files of `software/unicard`, copy the folder to the root of the card), `sharpmz80.kg` MZ-80K / 80C / 80A / 1200 / 80B / 2000 with two floppy drives and tape images; the ROMs built in): https://github.com/andykarpov/karabas-go-core-sharpmz
 
 The firmware: https://github.com/andykarpov/karabas-go-firmware
 
