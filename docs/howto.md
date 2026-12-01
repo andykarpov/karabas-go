@@ -43,13 +43,13 @@ Read the manual of each core about what goes onto SD card #2.
   several, give the port: `flash.bat COM5`, `./flash.sh /dev/ttyACM1`
 - After a successful flash, remove the JP11 jumper, disconnect both USB-C cables
 
-The firmware in `firmware/esp32-s3/` (2026-11-30, third build) is ZiFi32 of the fork of Alex Korochinskiy
+The firmware in `firmware/esp32-s3/` (2026-12-02) is ZiFi32 of the fork of Alex Korochinskiy
 ([git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-),
 based on tslabs/zx-evo `pentevo/esp32`), `main`
-[146e27a](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/146e27a) with our PRs #1-#5
-merged and PRs #6, #7 and #8 on top (branch
+[2539b7f](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/2539b7f) with our PRs #1-#8
+merged and PR #9 on top (branch
 [`karabas/release`](https://git.alexkorochinskiy.ru/andykarpov/ZIFI32--ESP32-/src/branch/karabas/release)
-e8309c7), built with ESP-IDF v6.1 and the Doom options of its `src/DOOM-HARDWARE-BUILD.md`.
+fd81db4), built with ESP-IDF v6.1 and the Doom options of its `src/DOOM-HARDWARE-BUILD.md`.
 The fork adds an SMB2/3 share of the SD card of the machine (served by its Wild Commander plugin
 `smbvfs.wmf`, not published yet),
 AT commands on the UART (ESP8266 ZiFi compatibility), MOD / S3M in the tracker, an OPL MUS player and
@@ -78,7 +78,10 @@ Doom services (see its README). Our PRs:
   instead of 16 (the TCP window is 16 segments; a slowly read stream held all of them);
 - [#8](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/pulls/8): a file from a URL with HTTP ranges
   (`AUDIO_URL_FILE`, 0x9A): seek, the end of the file is the end, a dropped connection goes on from the
-  byte where it stopped (the seek of `software/karabas_audius.spg` 1.2.0).
+  byte where it stopped (the seek of `software/karabas_audius.spg` 1.2.0);
+- [#9](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/pulls/9): the spectrum of the whole sound for
+  the analyzers of the players (`AUDIO_GET_VIS`, 0x9B: 16 bands and the L / R peaks, before the
+  volumes; off while no player asks): the analyzer of `software/ESPPLAY.WMF` 1.3.0.
 
 The same fixes for the tslabs firmware are upstream PRs [tslabs/zx-evo#94](https://github.com/tslabs/zx-evo/pull/94),
 [#96](https://github.com/tslabs/zx-evo/pull/96), [#97](https://github.com/tslabs/zx-evo/pull/97) and
@@ -160,8 +163,9 @@ It registers the same extensions as `FTVIEW.WMF`: copy it into the `WC` folder o
 
 `software/ESPPLAY.WMF` is a Wild Commander plugin that plays MP3, WAV, Ogg Vorbis, FLAC, AAC and M4A,
 play lists (M3U, M3U8, PLS) and internet radio from them on the ESP32-S3 of the Mini G shield,
-version 1.2.0
-([sources, releases and the manual](https://github.com/andykarpov/espplay-wmf)). It needs the
+version 1.3.0
+([sources, releases and the manual](https://github.com/andykarpov/espplay-wmf)), with a spectrum
+analyzer (16 bars) and L / R meters of the whole sound of the ESP. It needs the
 ESP firmware of `firmware/esp32-s3/` above. Without it, the plugin says that the ESP has no player.
 
 - Copy it into the `WC` folder of SD card #2.
@@ -179,6 +183,7 @@ ESP firmware of `firmware/esp32-s3/` above. Without it, the plugin says that the
   - arrows left / right: seek 10 s;
   - S: pause;
   - +/- or arrows up / down: volume;
+  - A: the spectrum analyzer on / off (needs the firmware above of 2026-12-02; an older one: no analyzer);
   - Esc: back to WC.
 - Up to FLAC 48 kHz / 24 bit. WC reads the card at about 270 KB/s, so FLAC 96 kHz / 24 bit stutters.
 
