@@ -81,7 +81,8 @@ Doom services (see its README). Our PRs:
   byte where it stopped (the seek of `software/karabas_audius.spg` 1.2.0);
 - [#9](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/pulls/9): the spectrum of the whole sound for
   the analyzers of the players (`AUDIO_GET_VIS`, 0x9B: 16 bands and the L / R peaks, before the
-  volumes; off while no player asks): the analyzer of `software/ESPPLAY.WMF` 1.3.0.
+  volumes; off while no player asks): the analyzers of `software/ESPPLAY.WMF` 1.3.0 and
+  `software/karabas_audius.spg` 1.3.0.
 
 The same fixes for the tslabs firmware are upstream PRs [tslabs/zx-evo#94](https://github.com/tslabs/zx-evo/pull/94),
 [#96](https://github.com/tslabs/zx-evo/pull/96), [#97](https://github.com/tslabs/zx-evo/pull/97) and
@@ -200,14 +201,16 @@ Settings and bookmarks live in `/zifi/gopher.ini` and `/zifi/bookmarks.txt`.
 ## TS-Conf: the Audius client karabas_audius.spg (Mini G)
 
 `software/karabas_audius.spg` is our unofficial client of the music service [Audius](https://audius.co)
-for TS-Conf, version 1.2.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
+for TS-Conf, version 1.3.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
 It shows the trending tracks (week, month, all time, by genre), searches (Latin and Cyrillic), lists
-the tracks of an artist and plays the tracks with seek, with the cover of the track played. The picture is on the FT812 (640x480),
+the tracks of an artist and plays the tracks with seek, with the cover of the track played and a
+spectrum analyzer under it. The picture is on the FT812 (640x480),
 the network and the sound are on the ESP32-S3.
 
 - It needs the ESP firmware of `firmware/esp32-s3/` above (2026-11-30 or newer). With older builds,
   part of the Audius hosts do not open, and nothing loads while a track plays. Seek needs the third
-  build of 2026-11-30 (`AUDIO_URL_FILE`); with an older one the seek buttons are grey.
+  build of 2026-11-30 (`AUDIO_URL_FILE`); with an older one the seek buttons are grey. The spectrum
+  analyzer needs the build of 2026-12-02 (`AUDIO_GET_VIS`); with an older one there is none.
 - It joins the network of `/zifi/gopher.ini` (`[zifi32]` `ssid=` / `password=`, written by the
   Gopher browser) on SD card #1 or #2.
 - Copy it to the SD card and start it from Wild Commander.
