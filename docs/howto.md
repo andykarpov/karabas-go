@@ -184,7 +184,7 @@ ESP firmware of `firmware/esp32-s3/` above. Without it, the plugin says that the
 
 ## TS-Conf: the Gopher browser karabas_gopher.spg
 
-`software/karabas_gopher.spg` is our own Gopher browser for TS-Conf, version 1.1
+`software/karabas_gopher.spg` is our own Gopher browser for TS-Conf, version 1.2
 ([sources and releases](https://github.com/andykarpov/karabas-gopher)). Copy it to the SD card and start it from
 Wild Commander. It works with ZiFi32 (any firmware; tracker music needs the 0.6.4 firmware above),
 with the ESP8266 ZiFi (AT firmware, set up by the boot core) or over USB serial; it downloads files
