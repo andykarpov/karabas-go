@@ -190,6 +190,7 @@ FPGA cores:
 - V6Z80P+ (OSCA) Core: https://github.com/Caasper911/karabas-go-core-v6z80p
 - QuadSpeccy Core (four Pentagon 128 on one screen): https://github.com/Caasper911/karabas-go-core-quadspeccy
 - SpeccyWall / QuadSpeccyX4 Core (16 Pentagon 128 on one screen, a 4x4 wall at 1280x800): https://github.com/Caasper911/karabas-go-core-quadspeccyx4
+- Pentagon 128 TimeMachine Core (Pentagon 128 with rewind: snapshots in SDRAM, Win+Left / Right, timeline panel): https://github.com/Caasper911/karabas-go-pentagon128_tm
 - Uzebox Core (ATmega644 game console; .uze games, SNES pads, SD card or SD image): https://github.com/Caasper911/karabas-go-core-uzebox
 - Doom Core (VexRiscv + doomgeneric; OPL3 / MIDI music, saves on the SD card): https://github.com/andykarpov/karabas-go-core-doom
 - Heretic Core (made of the Doom core, only the game code changed): https://github.com/Caasper911/karabas-go-core-heretic

@@ -186,6 +186,7 @@ Mini G. В этом репозитории лежит всё, что запис�
 - V6Z80P+ (OSCA): https://github.com/Caasper911/karabas-go-core-v6z80p
 - QuadSpeccy (четыре Pentagon 128 на одном экране): https://github.com/Caasper911/karabas-go-core-quadspeccy
 - SpeccyWall / QuadSpeccyX4 (16 Pentagon 128 на одном экране, стена 4x4 в 1280x800): https://github.com/Caasper911/karabas-go-core-quadspeccyx4
+- Pentagon 128 TimeMachine (Pentagon 128 с перемоткой времени: снимки в SDRAM, Win+← / Win+→, панель таймлайна): https://github.com/Caasper911/karabas-go-pentagon128_tm
 - Uzebox (игровая консоль на ATmega644; игры .uze, SNES-джойстики, SD-карта или образ SD): https://github.com/Caasper911/karabas-go-core-uzebox
 - Doom (VexRiscv + doomgeneric; музыка OPL3 / MIDI, сохранения на SD-карте): https://github.com/andykarpov/karabas-go-core-doom
 - Heretic (сделан из ядра Doom, изменён только код игры): https://github.com/Caasper911/karabas-go-core-heretic
