@@ -201,7 +201,7 @@ Settings and bookmarks live in `/zifi/gopher.ini` and `/zifi/bookmarks.txt`.
 ## TS-Conf: the Audius client karabas_audius.spg (Mini G)
 
 `software/karabas_audius.spg` is our unofficial client of the music service [Audius](https://audius.co)
-for TS-Conf, version 1.3.1 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
+for TS-Conf, version 1.3.2 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
 It shows the trending tracks (week, month, all time, by genre), searches (Latin and Cyrillic), lists
 the tracks of an artist and plays the tracks with seek, with the cover of the track played and a
 spectrum analyzer under it. The picture is on the FT812 (640x480),
