@@ -29,6 +29,7 @@
         {"file": "musicplayer.kg", "repo": "xdemax/karabas-go-core-player",      "release": "musicplayer.kg", "group": "Utilities"},
         {"file": "maximite.kg",  "repo": "andykarpov/karabas-go-core-maximite",   "branch": "master",  "path": "src/maximite.kg", "group": "Computers"},
         {"file": "ft2.kg",       "repo": "andykarpov/karabas-go-core-ft2",        "branch": "master",  "path": "src/ft2.kg", "group": "Utilities"},
+        {"file": "dx7.kg",       "repo": "andykarpov/karabas-go-core-dx7",        "branch": "master",  "path": "src/dx7.kg", "group": "Utilities"},
         {"file": "msx.kg",       "repo": "andykarpov/karabas-go-core-msx",        "branch": "master",  "path": "src/msx.kg", "group": "Computers"},
         {"file": "msx2.kg",      "repo": "andykarpov/karabas-go-core-msx2",       "branch": "master",  "path": "src/msx2.kg", "group": "Computers"},
         {"file": "nanomig.kg",   "repo": "andykarpov/karabas-go-core-nanomig",    "branch": "master",  "path": "src/nanomig.kg", "group": "Computers"},
