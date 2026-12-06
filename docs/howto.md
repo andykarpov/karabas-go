@@ -43,13 +43,17 @@ Read the manual of each core about what goes onto SD card #2.
   several, give the port: `flash.bat COM5`, `./flash.sh /dev/ttyACM1`
 - After a successful flash, remove the JP11 jumper, disconnect both USB-C cables
 
-The firmware in `firmware/esp32-s3/` (2026-12-02) is ZiFi32 of the fork of Alex Korochinskiy
+The firmware in `firmware/esp32-s3/` (2026-12-06) is ZiFi32 of the fork of Alex Korochinskiy
 ([git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-),
-based on tslabs/zx-evo `pentevo/esp32`), `main`
-[2539b7f](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/2539b7f) with our PRs #1-#8
-merged and PR #9 on top (branch
-[`karabas/release`](https://git.alexkorochinskiy.ru/andykarpov/ZIFI32--ESP32-/src/branch/karabas/release)
-fd81db4), built with ESP-IDF v6.1 and the Doom options of its `src/DOOM-HARDWARE-BUILD.md`.
+based on tslabs/zx-evo `pentevo/esp32`), his release `2026.12.06-ft`: `main`
+[828aa37](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/828aa37) with the code of our PRs #1-#9,
+built by its `tools/build_release.py` (ESP-IDF v6.1, the Doom options, logs: errors only). The code is
+the same as his `firmware/` (only the build time and the image hashes differ); the bootloader is new
+(quiet), the partition table is the same. New in it: the spectrum of `AUDIO_GET_VIS` also while an
+HTTP GET runs (a command byte alone, the status of the GET is kept), `ft_ramg_write` for ELF modules
+(the covers of `software/karabas_audius.spg` are decoded on the ESP and written into the FT812 over
+the bus handed over by the Z80, as Doom does; that needs the TS-Conf core of 2026-11-26 or newer),
+`AP_CONNECT` without an SSID joins the saved network, more of the SMB share, no passwords in the log.
 The fork adds an SMB2/3 share of the SD card of the machine (served by its Wild Commander plugin
 `smbvfs.wmf`, not published yet),
 AT commands on the UART (ESP8266 ZiFi compatibility), MOD / S3M in the tracker, an OPL MUS player and
@@ -83,6 +87,8 @@ Doom services (see its README). Our PRs:
   the analyzers of the players (`AUDIO_GET_VIS`, 0x9B: 16 bands and the L / R peaks, before the
   volumes; off while no player asks): the analyzers of `software/ESPPLAY.WMF` 1.3.0 and
   `software/karabas_audius.spg` 1.3.0.
+
+#9 is still open; its code is in the release, with the spectrum during a GET added by Alex.
 
 The same fixes for the tslabs firmware are upstream PRs [tslabs/zx-evo#94](https://github.com/tslabs/zx-evo/pull/94),
 [#96](https://github.com/tslabs/zx-evo/pull/96), [#97](https://github.com/tslabs/zx-evo/pull/97) and
@@ -201,16 +207,22 @@ Settings and bookmarks live in `/zifi/gopher.ini` and `/zifi/bookmarks.txt`.
 ## TS-Conf: the Audius client karabas_audius.spg (Mini G)
 
 `software/karabas_audius.spg` is our unofficial client of the music service [Audius](https://audius.co)
-for TS-Conf, version 1.4.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
+for TS-Conf, version 1.5.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
 It shows the trending tracks (week, month, all time, by genre), searches (Latin and Cyrillic), lists
 the tracks of an artist and plays the tracks with seek, with the cover of the track played and a
 spectrum analyzer under it. The picture is on the FT812 (640x480),
-the network and the sound are on the ESP32-S3.
+the network and the sound are on the ESP32-S3; with the firmware above (2026-12-06) the ESP also
+decodes the covers (an ELF module of the app, by Alex Korochinskiy). Every coprocessor list is read
+back from the FT812 before it runs, and the screen is drawn again after a fault.
 
 - It needs the ESP firmware of `firmware/esp32-s3/` above (2026-11-30 or newer). With older builds,
   part of the Audius hosts do not open, and nothing loads while a track plays. Seek needs the third
   build of 2026-11-30 (`AUDIO_URL_FILE`); with an older one the seek buttons are grey. The spectrum
-  analyzer needs the build of 2026-12-02 (`AUDIO_GET_VIS`); with an older one there is none.
+  analyzer needs the build of 2026-12-02 (`AUDIO_GET_VIS`); with an older one there is none. With
+  the build of 2026-12-06 the ESP decodes the covers and the analyzer goes on while a list or a cover
+  loads; with an older one the FT812 decodes them and the bars fall meanwhile.
+- The covers on the ESP need the TS-Conf core of 2026-11-26 or newer (the ESP_CS completion latch,
+  as Doom).
 - It joins the network of `/zifi/gopher.ini` (`[zifi32]` `ssid=` / `password=`, written by the
   Gopher browser) on SD card #1 or #2.
 - Copy it to the SD card and start it from Wild Commander.
@@ -223,6 +235,7 @@ the network and the sound are on the ESP32-S3.
   - Left / Right: 10 s back / on (Shift: a minute), Home: the start of the track;
   - Ctrl + Left / Right: previous / next track;
   - A: the artist's tracks;
+  - F5: start the FT812 picture again (the sound goes on);
   - T: the period of the trending;
   - Esc: back.
 - Using it means using the Audius API: see the [Audius API Terms](https://audius.co/legal/api-terms)
