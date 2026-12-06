@@ -207,16 +207,22 @@ Settings and bookmarks live in `/zifi/gopher.ini` and `/zifi/bookmarks.txt`.
 ## TS-Conf: the Audius client karabas_audius.spg (Mini G)
 
 `software/karabas_audius.spg` is our unofficial client of the music service [Audius](https://audius.co)
-for TS-Conf, version 1.4.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
+for TS-Conf, version 1.5.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
 It shows the trending tracks (week, month, all time, by genre), searches (Latin and Cyrillic), lists
 the tracks of an artist and plays the tracks with seek, with the cover of the track played and a
 spectrum analyzer under it. The picture is on the FT812 (640x480),
-the network and the sound are on the ESP32-S3.
+the network and the sound are on the ESP32-S3; with the firmware above (2026-12-06) the ESP also
+decodes the covers (an ELF module of the app, by Alex Korochinskiy). Every coprocessor list is read
+back from the FT812 before it runs, and the screen is drawn again after a fault.
 
 - It needs the ESP firmware of `firmware/esp32-s3/` above (2026-11-30 or newer). With older builds,
   part of the Audius hosts do not open, and nothing loads while a track plays. Seek needs the third
   build of 2026-11-30 (`AUDIO_URL_FILE`); with an older one the seek buttons are grey. The spectrum
-  analyzer needs the build of 2026-12-02 (`AUDIO_GET_VIS`); with an older one there is none.
+  analyzer needs the build of 2026-12-02 (`AUDIO_GET_VIS`); with an older one there is none. With
+  the build of 2026-12-06 the ESP decodes the covers and the analyzer goes on while a list or a cover
+  loads; with an older one the FT812 decodes them and the bars fall meanwhile.
+- The covers on the ESP need the TS-Conf core of 2026-11-26 or newer (the ESP_CS completion latch,
+  as Doom).
 - It joins the network of `/zifi/gopher.ini` (`[zifi32]` `ssid=` / `password=`, written by the
   Gopher browser) on SD card #1 or #2.
 - Copy it to the SD card and start it from Wild Commander.
@@ -229,6 +235,7 @@ the network and the sound are on the ESP32-S3.
   - Left / Right: 10 s back / on (Shift: a minute), Home: the start of the track;
   - Ctrl + Left / Right: previous / next track;
   - A: the artist's tracks;
+  - F5: start the FT812 picture again (the sound goes on);
   - T: the period of the trending;
   - Esc: back.
 - Using it means using the Audius API: see the [Audius API Terms](https://audius.co/legal/api-terms)
