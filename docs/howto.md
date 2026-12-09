@@ -43,21 +43,27 @@ Read the manual of each core about what goes onto SD card #2.
   several, give the port: `flash.bat COM5`, `./flash.sh /dev/ttyACM1`
 - After a successful flash, remove the JP11 jumper, disconnect both USB-C cables
 
-The firmware in `firmware/esp32-s3/` (2026-12-06) is ZiFi32 of the fork of Alex Korochinskiy
+The firmware in `firmware/esp32-s3/` (2026-12-08) is ZiFi32 of the fork of Alex Korochinskiy
 ([git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-),
-based on tslabs/zx-evo `pentevo/esp32`), his release `2026.12.06-ft`: `main`
-[828aa37](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/828aa37) with the code of our PRs #1-#9,
-built by its `tools/build_release.py` (ESP-IDF v6.1, the Doom options, logs: errors only). The code is
-the same as his `firmware/` (only the build time and the image hashes differ); the bootloader is new
-(quiet), the partition table is the same. New in it: the spectrum of `AUDIO_GET_VIS` also while an
-HTTP GET runs (a command byte alone, the status of the GET is kept), `ft_ramg_write` for ELF modules
-(the covers of `software/karabas_audius.spg` are decoded on the ESP and written into the FT812 over
-the bus handed over by the Z80, as Doom does; that needs the TS-Conf core of 2026-11-26 or newer),
-`AP_CONNECT` without an SSID joins the saved network, more of the SMB share, no passwords in the log.
-The fork adds an SMB2/3 share of the SD card of the machine (served by its Wild Commander plugin
-`smbvfs.wmf`, not published yet),
-AT commands on the UART (ESP8266 ZiFi compatibility), MOD / S3M in the tracker, an OPL MUS player and
-Doom services (see its README). Our PRs:
+based on tslabs/zx-evo `pentevo/esp32`), his `2026.12.08-xm-duration`: `main`
+[c056ba8](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/c056ba8) with the code of our
+PRs #1-#9, built by its `tools/build_release.py` (ESP-IDF v6.1, the Doom options, logs: errors only;
+his `firmware/` holds the older 2026.12.07-smb-abi1 build). The partition table is the same.
+New against 2026.12.06-ft:
+- asynchronous HTTP (`HTTP_ASYNC_*`, 0x30-0x33, his `doc/http-async.md`): a GET runs in a worker of
+  its own and the other commands (spectrum, volume, pause, seek) answer meanwhile; the stream
+  addresses and the covers of `software/karabas_audius.spg` 1.6.0 load this way;
+- the duration of XM / MOD / S3M modules played as a stream (it was 0);
+- the SMB server is no longer built in: a loadable module of its Wild Commander plugin (SMB ABI 1.1,
+  [SAMBA-Server](https://git.alexkorochinskiy.ru/alex/SAMBA-Server)).
+
+Kept from 2026.12.06-ft: the spectrum of `AUDIO_GET_VIS` also while an HTTP GET runs (a command byte
+alone, the status of the GET is kept), `ft_ramg_write` for ELF modules (the covers of
+`software/karabas_audius.spg` are decoded on the ESP and written into the FT812 over the bus handed
+over by the Z80, as Doom does; that needs the TS-Conf core of 2026-11-26 or newer), `AP_CONNECT`
+without an SSID joins the saved network, no passwords in the log. The fork adds AT commands on the
+UART (ESP8266 ZiFi compatibility), MOD / S3M in the tracker, an OPL MUS player and Doom services (see
+its README). Our PRs:
 
 - [#1](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/pulls/1): XM modules which hung or crashed
   the player (song length 256, loops of length 0, loops past the sample, more than 12 envelope points,
@@ -94,7 +100,7 @@ The same fixes for the tslabs firmware are upstream PRs [tslabs/zx-evo#94](https
 [#96](https://github.com/tslabs/zx-evo/pull/96), [#97](https://github.com/tslabs/zx-evo/pull/97) and
 [#98](https://github.com/tslabs/zx-evo/pull/98) (the previous build here,
 [andykarpov/zx-evo `karabas/esp32-release`](https://github.com/andykarpov/zx-evo/tree/karabas/esp32-release)).
-The fork bundles libsmb2 (LGPL-2.1).
+The SMB client (libsmb2, LGPL-2.1) is no longer in the firmware: it is in the module of the plugin.
 
 Before flashing it over an older build:
 
@@ -207,12 +213,13 @@ Settings and bookmarks live in `/zifi/gopher.ini` and `/zifi/bookmarks.txt`.
 ## TS-Conf: the Audius client karabas_audius.spg (Mini G)
 
 `software/karabas_audius.spg` is our unofficial client of the music service [Audius](https://audius.co)
-for TS-Conf, version 1.5.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
+for TS-Conf, version 1.6.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
 It shows the trending tracks (week, month, all time, by genre), searches (Latin and Cyrillic), lists
 the tracks of an artist and plays the tracks with seek, with the cover of the track played and a
 spectrum analyzer under it. The picture is on the FT812 (640x480),
-the network and the sound are on the ESP32-S3; with the firmware above (2026-12-06) the ESP also
-decodes the covers (an ELF module of the app, by Alex Korochinskiy). Every coprocessor list is read
+the network and the sound are on the ESP32-S3; with the firmware above the ESP also decodes the
+covers (an ELF module of the app, by Alex Korochinskiy) and loads the stream addresses and the covers
+in the background (async HTTP): the analyzer, pause, volume and seek go on meanwhile. Every coprocessor list is read
 back from the FT812 before it runs, and the screen is drawn again after a fault.
 
 - It needs the ESP firmware of `firmware/esp32-s3/` above (2026-11-30 or newer). With older builds,
@@ -220,7 +227,9 @@ back from the FT812 before it runs, and the screen is drawn again after a fault.
   build of 2026-11-30 (`AUDIO_URL_FILE`); with an older one the seek buttons are grey. The spectrum
   analyzer needs the build of 2026-12-02 (`AUDIO_GET_VIS`); with an older one there is none. With
   the build of 2026-12-06 the ESP decodes the covers and the analyzer goes on while a list or a cover
-  loads; with an older one the FT812 decodes them and the bars fall meanwhile.
+  loads; with an older one the FT812 decodes them and the bars fall meanwhile. With the build of
+  2026-12-08 the stream addresses and the covers load in the background (async HTTP), and pause,
+  volume and seek answer while they load.
 - The covers on the ESP need the TS-Conf core of 2026-11-26 or newer (the ESP_CS completion latch,
   as Doom).
 - It joins the network of `/zifi/gopher.ini` (`[zifi32]` `ssid=` / `password=`, written by the
