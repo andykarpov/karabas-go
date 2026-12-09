@@ -213,12 +213,13 @@ Settings and bookmarks live in `/zifi/gopher.ini` and `/zifi/bookmarks.txt`.
 ## TS-Conf: the Audius client karabas_audius.spg (Mini G)
 
 `software/karabas_audius.spg` is our unofficial client of the music service [Audius](https://audius.co)
-for TS-Conf, version 1.5.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
+for TS-Conf, version 1.6.0 ([sources, releases and the keys](https://github.com/andykarpov/karabas-audius)).
 It shows the trending tracks (week, month, all time, by genre), searches (Latin and Cyrillic), lists
 the tracks of an artist and plays the tracks with seek, with the cover of the track played and a
 spectrum analyzer under it. The picture is on the FT812 (640x480),
-the network and the sound are on the ESP32-S3; with the firmware above (2026-12-06) the ESP also
-decodes the covers (an ELF module of the app, by Alex Korochinskiy). Every coprocessor list is read
+the network and the sound are on the ESP32-S3; with the firmware above the ESP also decodes the
+covers (an ELF module of the app, by Alex Korochinskiy) and loads the stream addresses and the covers
+in the background (async HTTP): the analyzer, pause, volume and seek go on meanwhile. Every coprocessor list is read
 back from the FT812 before it runs, and the screen is drawn again after a fault.
 
 - It needs the ESP firmware of `firmware/esp32-s3/` above (2026-11-30 or newer). With older builds,
@@ -226,7 +227,9 @@ back from the FT812 before it runs, and the screen is drawn again after a fault.
   build of 2026-11-30 (`AUDIO_URL_FILE`); with an older one the seek buttons are grey. The spectrum
   analyzer needs the build of 2026-12-02 (`AUDIO_GET_VIS`); with an older one there is none. With
   the build of 2026-12-06 the ESP decodes the covers and the analyzer goes on while a list or a cover
-  loads; with an older one the FT812 decodes them and the bars fall meanwhile.
+  loads; with an older one the FT812 decodes them and the bars fall meanwhile. With the build of
+  2026-12-08 the stream addresses and the covers load in the background (async HTTP), and pause,
+  volume and seek answer while they load.
 - The covers on the ESP need the TS-Conf core of 2026-11-26 or newer (the ESP_CS completion latch,
   as Doom).
 - It joins the network of `/zifi/gopher.ini` (`[zifi32]` `ssid=` / `password=`, written by the
