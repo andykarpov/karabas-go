@@ -1,6 +1,6 @@
 {
   "comment": "software/wc.zip: Wild Commander Improved with the plugins of Karabas Go. make_wc_zip.py reads this file; every input is pinned by its sha256.",
-  "version": "1.11i-2026-12-10-kg4",
+  "version": "1.11i-2026-12-10-kg5",
   "date": [2026, 12, 10, 0, 0, 0],
   "base": {
     "url": "https://github.com/andrewinsidelazarev/Wild-Commander-Improved/releases/download/v1.11i-2026-12-10/Wild-Commander-Improved-v1.11i-2026-12-10.zip",
@@ -20,6 +20,20 @@
       "what": "WPLAYER 1.91 of KOSHI built from source for WC Improved (1.89 + the 1.91 changes recovered from his binary: PT3/VTX in files over 20 KB, ASC / PT1 / PT2 / STC / STP detection, playlist N/count; Wild-Commander-Improved PR #14, andykarpov fork a731729, not merged upstream yet)",
       "url": "https://raw.githubusercontent.com/andykarpov/Wild-Commander-Improved/a731729e1bd51f3e58dfbb80749f05975787cfdf/exe/WC/WPLAYER.WMF",
       "sha256": "edbde8d55bb04f9657ea966aeee9de1661b34f276cdef8f4da7155db31c9f618"
+    },
+    {
+      "path": "WC/TAPM.WMF",
+      "replaces": true,
+      "what": "TAPM 0.69 of KOSHI built from source for WC Improved (0.68 + the 0.69 changes recovered from his binary: the file loaded in as many 16 KB pages as it takes, up to 512 KB; Wild-Commander-Improved PR #15, andykarpov fork 8127b7c, not merged upstream yet)",
+      "url": "https://raw.githubusercontent.com/andykarpov/Wild-Commander-Improved/8127b7cc9dc199f280b3ffee77e105e408501111/exe/WC/TAPM.WMF",
+      "sha256": "4e0e75c40b43e33600c593918a1c431b514a3a3516bce3dabb14d1ec855f7944"
+    },
+    {
+      "path": "WC/GSPLAYER.WMF",
+      "replaces": true,
+      "what": "GSPLAYER (Sound Player) 0.998 of KOSHI built from source for WC Improved (0.997 + the 0.998 changes recovered from his binary: GS soft reset at start, a pause after the NGS reset; MOD / WAV / MP3 / MIDI / DMM; Wild-Commander-Improved PR #16, andykarpov fork 3a13eac, not merged upstream yet)",
+      "url": "https://raw.githubusercontent.com/andykarpov/Wild-Commander-Improved/3a13eac91a13454018a4f20691040fa94cd9be9d/exe/WC/GSPLAYER.WMF",
+      "sha256": "4966ebe8ee2d5e2b81e19d44d8c128d944ab4d48f7076759de8a004d8ec728af"
     },
     {
       "path": "WC/FTVIEW.WMF",
@@ -77,8 +91,8 @@
     "comment": "Lines put into [PLUGINS] of WC/wc.ini right after this line; the order gives the extensions: a file type goes to the first plugin that lists it.",
     "after": "PLM.WMF",
     "add": ["ESPPLAY.WMF", "MOONPLAY.WMF", "VGMPLAY.WMF", "SMBVFS.WMF"],
-    "set_comment": "Lines replaced whole: FTVIEW in 800x600 at 40 MHz (mode 3), which every monitor takes and the FT812 runs within its data sheet; its default is 1024x768 at 64 MHz.",
-    "set": ["FTVIEW.WMF -mode=3"]
+    "set_comment": "Lines replaced whole: FTVIEW in 800x600 at 40 MHz (mode 3), which every monitor takes and the FT812 runs within its data sheet; its default is 1024x768 at 64 MHz. GSPLAYER sends MIDI to the first AY: the MIDI out of the Karabas boards is on port A of the first chip.",
+    "set": ["FTVIEW.WMF -mode=3", "GSPLAYER.WMF -midi_chip=1; 1 - first (#FF), 2 - second (#FE)"]
   },
   "owners": {
     "comment": "Checked after the ini edit: the plugin that gets each of these extensions.",

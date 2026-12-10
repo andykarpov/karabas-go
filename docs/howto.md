@@ -134,11 +134,16 @@ Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PL
 ([andykarpov/ftview-wmf](https://github.com/andykarpov/ftview-wmf)): the same viewer with the sound of an
 AVI on the ESP32 and the FT812 mode option.
 
-`boot.$C` and `WPLAYER.WMF` are newer than the release of WC Improved (pull requests #13 and #14 there,
-not merged yet). `boot.$C` adds the plugin API of WC 1.11 of KOSHI: the table of functions at `#6026`
-and function 82 (the progress bar of a play list). `WPLAYER.WMF` is WPLAYER 1.91 of KOSHI built from
-source: PT3 / VTX inside files over 20 KB, better detection of ASC, PT1, PT2, STC and STP, "N/count" in
-the play list.
+`boot.$C`, `WPLAYER.WMF`, `TAPM.WMF` and `GSPLAYER.WMF` are newer than the release of WC Improved
+(pull requests #13 to #16 there, not merged yet):
+- `boot.$C` adds the plugin API of WC 1.11 of KOSHI: the table of functions at `#6026` and function 82
+  (the progress bar of a play list).
+- `WPLAYER.WMF` is WPLAYER 1.91 of KOSHI built from source: PT3 / VTX inside files over 20 KB, better
+  detection of ASC, PT1, PT2, STC and STP, "N/count" in the play list.
+- `TAPM.WMF` is TAPM 0.69 of KOSHI: a TAP is loaded in as many pages as it takes, up to 512 KB.
+- `GSPLAYER.WMF` is his Sound Player 0.998 (MOD, WAV, MP3 on the GS, MIDI, DMM). Its MIDI goes out
+  through the first AY (`-midi_chip=1` in `wc.ini`): the MIDI out of the Karabas boards is on port A
+  of the first chip. F1 in the player switches the chip too.
 
 A file type goes to the first plugin of `[PLUGINS]` that lists it: that is why the lines above stand
 before `GSPLAYER.WMF` and `WPLAYER.WMF` (MP3, WAV, M3U, MOD, MFM, MWM) and before `FTVIEW.WMF` (XM, XMZ).
