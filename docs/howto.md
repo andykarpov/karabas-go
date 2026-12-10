@@ -131,7 +131,7 @@ Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PL
 | `VGMPLAY.WMF` | VGM player, Alex Korochinskiy, [VGMPLAY.WMF](https://git.alexkorochinskiy.ru/alex/VGMPLAY.WMF) v0.9.03-beta | `.vgm`, `.vgz` |
 | `SMBVFS.WMF` | the SD card as an SMB share over the ESP32 (Mini G), Alex Korochinskiy, [SAMBA-Server](https://git.alexkorochinskiy.ru/alex/SAMBA-Server) 86307a0 (MIT; libsmb2, LGPL-2.1: `WC/LICENSES`) | F10 menu |
 
-`FTVIEW.WMF` of WC Improved is replaced by FTVIEW 1.2.0i
+`FTVIEW.WMF` of WC Improved is replaced by FTVIEW 1.2.1i
 ([andykarpov/ftview-wmf](https://github.com/andykarpov/ftview-wmf)): the same viewer with the sound of an
 AVI on the ESP32 and the FT812 mode option.
 
@@ -218,9 +218,9 @@ Improved: its file calls go through `FILEX.WMF`.
 The plugins for the stock WC (no FILEX API) are kept in their repositories:
 - ESPPLAY 1.3.0: [espplay-wmf `legacy`](https://github.com/andykarpov/espplay-wmf/tree/legacy),
   [release v1.3.0](https://github.com/andykarpov/espplay-wmf/releases/tag/v1.3.0);
-- FTVIEW32 1.1.0 (the FTVIEW of Alex Korochinskiy with the AVI player, its own SD reader):
+- FTVIEW32 1.1.1 (the FTVIEW of Alex Korochinskiy with the AVI player, its own SD reader):
   [ftview-wmf `legacy`](https://github.com/andykarpov/ftview-wmf/tree/legacy),
-  [release v1.1.0](https://github.com/andykarpov/ftview-wmf/releases/tag/v1.1.0);
+  [release v1.1.1](https://github.com/andykarpov/ftview-wmf/releases/tag/v1.1.1);
 - FTVIEW of Alex Korochinskiy without XM: [alex/ftview](https://git.alexkorochinskiy.ru/alex/ftview);
 - `XMPLAY.WMF`, `VGMPLAY.WMF` and `MOONPLAY.WMF` of the zip run under the stock WC as well; `SMBVFS.WMF`
   does not.
