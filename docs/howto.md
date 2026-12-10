@@ -134,8 +134,8 @@ Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PL
 ([andykarpov/ftview-wmf](https://github.com/andykarpov/ftview-wmf)): the same viewer with the sound of an
 AVI on the ESP32 and the FT812 mode option.
 
-`boot.$C`, `WPLAYER.WMF`, `TAPM.WMF` and `GSPLAYER.WMF` are newer than the release of WC Improved
-(pull requests #13 to #16 there, not merged yet):
+`boot.$C`, `WPLAYER.WMF`, `TAPM.WMF`, `GSPLAYER.WMF` and `MOUNTER.WMF` are newer than the release of
+WC Improved (pull requests #13 to #17 there, not merged yet):
 - `boot.$C` adds the plugin API of WC 1.11 of KOSHI: the table of functions at `#6026` and function 82
   (the progress bar of a play list).
 - `WPLAYER.WMF` is WPLAYER 1.91 of KOSHI built from source: PT3 / VTX inside files over 20 KB, better
@@ -144,6 +144,8 @@ AVI on the ESP32 and the FT812 mode option.
 - `GSPLAYER.WMF` is his Sound Player 0.998 (MOD, WAV, MP3 on the GS, MIDI, DMM). Its MIDI goes out
   through the first AY (`-midi_chip=1` in `wc.ini`): the MIDI out of the Karabas boards is on port A
   of the first chip. F1 in the player switches the chip too.
+- `MOUNTER.WMF` is his TR-DOS Mounter 1.65: QC 3.20, the boot page by the memory size (128 / 512 KB),
+  and the RS-232 drives below.
 
 A file type goes to the first plugin of `[PLUGINS]` that lists it: that is why the lines above stand
 before `GSPLAYER.WMF` and `WPLAYER.WMF` (MP3, WAV, M3U, MOD, MFM, MWM) and before `FTVIEW.WMF` (XM, XMZ).
@@ -166,6 +168,25 @@ with a panel (progress bar, time, where the sound goes: `GS`, `ESP` or `FT812`):
   (800x600 at 40 MHz: every monitor takes it, and the FT812 runs within its data sheet); without the
   option the mode is 7 (1024x768 at 64 MHz). The table is in the manual of ftview-wmf.
 - `.xm` / `.xmz` on the ESP32 when it stands before `ESPPLAY.WMF` in `[PLUGINS]` (in the zip it does not).
+
+### MOUNTER.WMF: TR-DOS on images (TRD, SCL)
+
+Enter on a `.trd` or `.scl` opens TR-DOS Mounter: choose the drive (A..D) and OK, and the machine starts
+with the image on that drive (the `-memory=` and `-cpu=` options of `MOUNTER.WMF` in `WC/wc.ini`). An SCL
+is unpacked into a RAM disk; a TRD stays on the SD card and TR-DOS writes go into it. The F10 menu has
+the mounter without a file: `<Mount RS-232>` and `<Dismount Drive>`.
+
+Drives on the PC ("Mount RS-232"): TRD files of the PC on drives A..D, read and written sector by sector
+over the core serial port of the board's USB (the second CDC port: `/dev/serial/by-id/usb-Karabas_Go_*-if02`
+on Linux, the second COM port on Windows). On the PC run `rs232mnt.py` of
+[karabas-go-tools](https://github.com/andykarpov/karabas-go-tools) (`rs232mnt/`, pull request #30 there, not merged yet; Python 3, on Windows
+also `pip install pyserial`):
+
+    python3 rs232mnt.py -a game.trd [-b other.trd ...] [-ro] [-log]
+
+then in WC: F10, TR-DOS Mounter, `<Mount RS-232>`, the drive, OK. `-ro` keeps the
+files unchanged. Writes need the TS-Conf core of 26121001 or later: before it the RS-232 transmitter
+did not wait for the USB queue, and saved sectors lost bytes (reads were fine).
 
 ### ESPPLAY.WMF: the audio player (Mini G)
 

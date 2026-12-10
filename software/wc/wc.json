@@ -1,6 +1,6 @@
 {
   "comment": "software/wc.zip: Wild Commander Improved with the plugins of Karabas Go. make_wc_zip.py reads this file; every input is pinned by its sha256.",
-  "version": "1.11i-2026-12-10-kg5",
+  "version": "1.11i-2026-12-10-kg6",
   "date": [2026, 12, 10, 0, 0, 0],
   "base": {
     "url": "https://github.com/andrewinsidelazarev/Wild-Commander-Improved/releases/download/v1.11i-2026-12-10/Wild-Commander-Improved-v1.11i-2026-12-10.zip",
@@ -34,6 +34,13 @@
       "what": "GSPLAYER (Sound Player) 0.998 of KOSHI built from source for WC Improved (0.997 + the 0.998 changes recovered from his binary: GS soft reset at start, a pause after the NGS reset; MOD / WAV / MP3 / MIDI / DMM; Wild-Commander-Improved PR #16, andykarpov fork 3a13eac, not merged upstream yet)",
       "url": "https://raw.githubusercontent.com/andykarpov/Wild-Commander-Improved/3a13eac91a13454018a4f20691040fa94cd9be9d/exe/WC/GSPLAYER.WMF",
       "sha256": "4966ebe8ee2d5e2b81e19d44d8c128d944ab4d48f7076759de8a004d8ec728af"
+    },
+    {
+      "path": "WC/MOUNTER.WMF",
+      "replaces": true,
+      "what": "TR-DOS Mounter 1.65 of KOSHI built from source for WC Improved (1.64 + the 1.65 changes recovered from his binary: QC 3.20, the RAM page of the boot by the memory size, NVRAM; TRD / SCL on A..D, RS-232 drives served by rs232mnt of karabas-go-tools; Wild-Commander-Improved PR #17, andykarpov fork 526bdab, not merged upstream yet)",
+      "url": "https://raw.githubusercontent.com/andykarpov/Wild-Commander-Improved/526bdabe2e0d72d75408c142f13a41af7c677c57/exe/WC/MOUNTER.WMF",
+      "sha256": "5bb6b22fa6e3972e3bde5716332d144826280f361c28a63be9f5371041b58947"
     },
     {
       "path": "WC/FTVIEW.WMF",
@@ -102,7 +109,8 @@
     "MFM": "MOONPLAY.WMF", "MWM": "MOONPLAY.WMF",
     "VGM": "VGMPLAY.WMF", "VGZ": "VGMPLAY.WMF",
     "AVI": "FTVIEW.WMF", "JPG": "FTVIEW.WMF", "PNG": "FTVIEW.WMF",
-    "MID": "GSPLAYER.WMF", "PT3": "WPLAYER.WMF"
+    "MID": "GSPLAYER.WMF", "PT3": "WPLAYER.WMF",
+    "TRD": "MOUNTER.WMF", "SCL": "MOUNTER.WMF"
   },
   "max_plugins": 32
 }
