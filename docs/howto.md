@@ -202,7 +202,7 @@ Mini G; OPL4 VGMs were not checked yet.
 ### MOONPLAY.WMF: the MoonBlaster player
 
 Plays MoonBlaster `.mfm` (FM) and `.mwm` (wave) modules on the OPL4 of the TS-Conf core. Its source and
-licence were not found; the copy is the one of the SD card of our Mini G. Not checked under WC Improved yet.
+licence were not found; the copy is the one of the SD card of our Mini G (checked under WC Improved on the Mini G).
 
 ### SMBVFS.WMF: the SD card over SMB (Mini G)
 
