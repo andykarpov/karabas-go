@@ -1,6 +1,6 @@
 {
   "comment": "software/wc.zip: Wild Commander Improved with the plugins of Karabas Go. make_wc_zip.py reads this file; every input is pinned by its sha256.",
-  "version": "1.11i-2026-12-10-kg1",
+  "version": "1.11i-2026-12-10-kg2",
   "date": [2026, 12, 10, 0, 0, 0],
   "base": {
     "url": "https://github.com/andrewinsidelazarev/Wild-Commander-Improved/releases/download/v1.11i-2026-12-10/Wild-Commander-Improved-v1.11i-2026-12-10.zip",
@@ -10,9 +10,9 @@
     {
       "path": "WC/FTVIEW.WMF",
       "replaces": true,
-      "what": "FTVIEW 1.2.0i (andykarpov/ftview-wmf): FTView of WC Improved + the AVI sound on the ESP32 + -mode",
-      "url": "https://github.com/andykarpov/ftview-wmf/releases/download/v1.2.0i/FTVIEW.WMF",
-      "sha256": "5349451fc4262535639b50a800cf78aea2d176129fa1a83cb82face00d3c877b"
+      "what": "FTVIEW 1.2.1i (andykarpov/ftview-wmf): FTView of WC Improved + the AVI sound on the ESP32 + -mode",
+      "url": "https://github.com/andykarpov/ftview-wmf/releases/download/v1.2.1i/FTVIEW.WMF",
+      "sha256": "05518fd37af7f4abaf878ff570b58aa8af7cc4e40166b29fe00aa1bcdbb12a97"
     },
     {
       "path": "WC/ESPPLAY.WMF",
@@ -68,7 +68,9 @@
   "ini": {
     "comment": "Lines put into [PLUGINS] of WC/wc.ini right after this line; the order gives the extensions: a file type goes to the first plugin that lists it.",
     "after": "PLM.WMF",
-    "add": ["ESPPLAY.WMF", "XMPLAY.WMF", "MOONPLAY.WMF", "VGMPLAY.WMF", "SMBVFS.WMF"]
+    "add": ["ESPPLAY.WMF", "XMPLAY.WMF", "MOONPLAY.WMF", "VGMPLAY.WMF", "SMBVFS.WMF"],
+    "set_comment": "Lines replaced whole: FTVIEW in 800x600 at 40 MHz (mode 3), which every monitor takes and the FT812 runs within its data sheet; its default is 1024x768 at 64 MHz.",
+    "set": ["FTVIEW.WMF -mode=3"]
   },
   "owners": {
     "comment": "Checked after the ini edit: the plugin that gets each of these extensions.",

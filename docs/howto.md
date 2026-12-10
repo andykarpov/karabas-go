@@ -117,8 +117,8 @@ Before flashing it over an older build:
 
 `software/wc.zip` is [Wild Commander Improved](https://github.com/andrewinsidelazarev/Wild-Commander-Improved)
 v1.11i of 2026-12-10 (Andrew Lazarev, MIT) with the plugins of the Karabas boards. Unpack it into the
-root of SD card #2: `boot.$C` and the folder `WC` (keep your `WC/wc.ini` if you changed it, and add the
-lines below by hand). `KARABAS.TXT` in it lists what was added. `software/wc/make_wc_zip.py` makes the
+root of SD card #2: `boot.$C` and the folder `WC`. Unpacking replaces `WC/wc.ini`: if you changed
+yours, keep it (save it before, put it back after) and add the lines below by hand. `KARABAS.TXT` in it lists what was added. `software/wc/make_wc_zip.py` makes the
 zip from the releases listed in `software/wc/wc.json`, each pinned by its sha256.
 
 Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PLM.WMF`):
@@ -131,7 +131,7 @@ Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PL
 | `VGMPLAY.WMF` | VGM player, Alex Korochinskiy, [VGMPLAY.WMF](https://git.alexkorochinskiy.ru/alex/VGMPLAY.WMF) v0.9.03-beta | `.vgm`, `.vgz` |
 | `SMBVFS.WMF` | the SD card as an SMB share over the ESP32 (Mini G), Alex Korochinskiy, [SAMBA-Server](https://git.alexkorochinskiy.ru/alex/SAMBA-Server) 86307a0 (MIT; libsmb2, LGPL-2.1: `WC/LICENSES`) | F10 menu |
 
-`FTVIEW.WMF` of WC Improved is replaced by FTVIEW 1.2.0i
+`FTVIEW.WMF` of WC Improved is replaced by FTVIEW 1.2.1i
 ([andykarpov/ftview-wmf](https://github.com/andykarpov/ftview-wmf)): the same viewer with the sound of an
 AVI on the ESP32 and the FT812 mode option.
 
@@ -151,8 +151,9 @@ with a panel (progress bar, time, where the sound goes: `GS`, `ESP` or `FT812`):
   IMA ADPCM, PCM 8 / 16 bit, A-law, u-law, mono or stereo; else PCM 8 bit on the FT812. Any other video
   (other sound, 23.976 fps, a frame over about 229 000 points such as 640x360) is played by the FT812
   itself, without seek. `ftconv` of ftview-wmf converts a video for it (`--audio esp` for the ESP).
-- The FT812 mode: `FTVIEW.WMF -mode=N` in `WC/wc.ini` (default 7, 1024x768 at 64 MHz; 3 is 800x600 at
-  40 MHz; the table in the manual of ftview-wmf).
+- The FT812 mode: `FTVIEW.WMF -mode=N` in `WC/wc.ini`. The `wc.ini` of the zip has `-mode=3`
+  (800x600 at 40 MHz: every monitor takes it, and the FT812 runs within its data sheet); without the
+  option the mode is 7 (1024x768 at 64 MHz). The table is in the manual of ftview-wmf.
 - `.xm` / `.xmz` on the ESP32 when it stands before `XMPLAY.WMF` in `[PLUGINS]`.
 
 ### ESPPLAY.WMF: the audio player (Mini G)
@@ -217,9 +218,9 @@ Improved: its file calls go through `FILEX.WMF`.
 The plugins for the stock WC (no FILEX API) are kept in their repositories:
 - ESPPLAY 1.3.0: [espplay-wmf `legacy`](https://github.com/andykarpov/espplay-wmf/tree/legacy),
   [release v1.3.0](https://github.com/andykarpov/espplay-wmf/releases/tag/v1.3.0);
-- FTVIEW32 1.1.0 (the FTVIEW of Alex Korochinskiy with the AVI player, its own SD reader):
+- FTVIEW32 1.1.1 (the FTVIEW of Alex Korochinskiy with the AVI player, its own SD reader):
   [ftview-wmf `legacy`](https://github.com/andykarpov/ftview-wmf/tree/legacy),
-  [release v1.1.0](https://github.com/andykarpov/ftview-wmf/releases/tag/v1.1.0);
+  [release v1.1.1](https://github.com/andykarpov/ftview-wmf/releases/tag/v1.1.1);
 - FTVIEW of Alex Korochinskiy without XM: [alex/ftview](https://git.alexkorochinskiy.ru/alex/ftview);
 - `XMPLAY.WMF`, `VGMPLAY.WMF` and `MOONPLAY.WMF` of the zip run under the stock WC as well; `SMBVFS.WMF`
   does not.
