@@ -72,7 +72,7 @@ its README). Our PRs:
   deadlock, Gopher waited for ever on a silent host), leaks, bounds of the host input, stalled
   downloads (the TCP window, the lwIP mailboxes), Wi-Fi connects that never got an IP;
 - [#3](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/pulls/3): the audio stream player of
-  `software/ESPPLAY.WMF` (MP3, WAV, Ogg Vorbis, FLAC, AAC / M4A, also HE-AAC) and internet radio
+  `ESPPLAY.WMF` of `software/wc.zip` (MP3, WAV, Ogg Vorbis, FLAC, AAC / M4A, also HE-AAC) and internet radio
   (HTTP / HTTPS, read by the ESP itself);
 - [#4](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/pulls/4): Doom crashed at INIT (a WAD sector
   taken as data of the host);
@@ -91,7 +91,7 @@ its README). Our PRs:
   byte where it stopped (the seek of `software/karabas_audius.spg` 1.2.0);
 - [#9](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/pulls/9): the spectrum of the whole sound for
   the analyzers of the players (`AUDIO_GET_VIS`, 0x9B: 16 bands and the L / R peaks, before the
-  volumes; off while no player asks): the analyzers of `software/ESPPLAY.WMF` 1.3.0 and
+  volumes; off while no player asks): the analyzers of `ESPPLAY.WMF` 1.3.0 and
   `software/karabas_audius.spg` 1.3.0.
 
 #9 is still open; its code is in the release, with the spectrum during a GET added by Alex.
@@ -108,82 +108,60 @@ Before flashing it over an older build:
   `spiffs` and an 8 MB `fat`. What the older `fat` / `spiffs` held is lost. Save the whole flash first
   if needed: `esptool --chip esp32s3 -p <port> read-flash 0 0x1000000 backup.bin`.
 - The player commands of the ESP changed (XM / MOD / S3M). Take the matching files from `software/`:
-  - `XMPLAY.WMF` and `FTVIEW.WMF`: the Wild Commander plugins for tracker music and pictures (below).
+  - `wc.zip`: Wild Commander with the plugins for tracker music and pictures (below).
   - `gopher_esp32.spg`: the Gopher browser, a binary patch of its 2026-04-27 build (the author has
     not published the sources). Patched: the new player codes, the file size taken by GOPHER_GET, a
     longer wait after a DMA read.
 
-## TS-Conf: the VGM player VGMPLAY.WMF
+## TS-Conf: Wild Commander (software/wc.zip)
 
-`software/VGMPLAY.WMF` is a Wild Commander plugin that plays VGM / VGZ on the sound chips of the
-TS-Conf core:
-- OPL2 / OPL3 and the FM part of the OPL4;
-- the wave part of the OPL4 (ZXM-MoonSound ports #7E / #7F);
-- AY / YM.
+`software/wc.zip` is [Wild Commander Improved](https://github.com/andrewinsidelazarev/Wild-Commander-Improved)
+v1.11i of 2026-12-10 (Andrew Lazarev, MIT) with the plugins of the Karabas boards. Unpack it into the
+root of SD card #2: `boot.$C` and the folder `WC` (keep your `WC/wc.ini` if you changed it, and add the
+lines below by hand). `KARABAS.TXT` in it lists what was added. `software/wc/make_wc_zip.py` makes the
+zip from the releases listed in `software/wc/wc.json`, each pinned by its sha256.
 
-It is version v0.9.03-beta of Alex Korochinskiy
-([git.alexkorochinskiy.ru/alex/VGMPLAY.WMF](https://git.alexkorochinskiy.ru/alex/VGMPLAY.WMF)), based on
-[demyanenko-d/VGMPLAY.WMF](https://github.com/demyanenko-d/VGMPLAY.WMF). Copy it into the `WC` folder.
-OPL3 VGMs were checked on the Mini G; OPL4 VGMs were not checked yet.
+Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PLM.WMF`):
 
-## TS-Conf: the tracker player XMPLAY.WMF and the viewer FTVIEW.WMF (Mini G)
+| Plugin | What | Files |
+|---|---|---|
+| `ESPPLAY.WMF` 1.3.0i | audio player on the ESP32 (Mini G), [andykarpov/espplay-wmf](https://github.com/andykarpov/espplay-wmf) | `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.m3u`, `.pls` |
+| `XMPLAY.WMF` | tracker player on the ESP32 (Mini G), Alex Korochinskiy, [xmplayer](https://git.alexkorochinskiy.ru/alex/xmplayer) 168d6a7 | `.xm`, `.xmz`, `.s3m` |
+| `MOONPLAY.WMF` | MoonSound Player by Dimon v0.01: MoonBlaster on the OPL4 | `.mfm`, `.mwm` |
+| `VGMPLAY.WMF` | VGM player, Alex Korochinskiy, [VGMPLAY.WMF](https://git.alexkorochinskiy.ru/alex/VGMPLAY.WMF) v0.9.03-beta | `.vgm`, `.vgz` |
+| `SMBVFS.WMF` | the SD card as an SMB share over the ESP32 (Mini G), Alex Korochinskiy, [SAMBA-Server](https://git.alexkorochinskiy.ru/alex/SAMBA-Server) 86307a0 (MIT; libsmb2, LGPL-2.1: `WC/LICENSES`) | F10 menu |
 
-Both are Wild Commander plugins of Alex Korochinskiy; copy them into the `WC` folder of SD card #2.
+`FTVIEW.WMF` of WC Improved is replaced by FTVIEW 1.2.0i
+([andykarpov/ftview-wmf](https://github.com/andykarpov/ftview-wmf)): the same viewer with the sound of an
+AVI on the ESP32 and the FT812 mode option.
 
-`software/XMPLAY.WMF`
-([git.alexkorochinskiy.ru/alex/xmplayer](https://git.alexkorochinskiy.ru/alex/xmplayer), 168d6a7) plays
-`.xm`, `.xmz` (gzipped XM) and `.s3m` on the ESP32-S3 (the firmware of `firmware/esp32-s3/` above):
-the Z80 sends the file, the ESP plays it. A window shows the file, the state, the pattern, the row,
-the BPM, the time and a progress bar; at the end of a module the next file of the folder starts.
-- Keys:
-  - PgDn, Enter: next file;
-  - PgUp: previous file;
-  - Esc: stop and back to WC;
-  - Space: back to WC, the music goes on playing.
-- `XMPLAY.WMF -stoponerror=1` in `WC/wc.ini`: stop on a module the ESP can not play, instead of going
-  to the next file (to find the bad file of a collection).
+A file type goes to the first plugin of `[PLUGINS]` that lists it: that is why the lines above stand
+before `GSPLAYER.WMF` and `WPLAYER.WMF` (MP3, WAV, M3U, MFM, MWM) and before `FTVIEW.WMF` (XM, XMZ).
+WC takes at most 32 plugins, and the zip has 32 lines: remove one to add another (or switch plugins on
+and off with "WC Setup" in F10). On a Karabas Go or Mini (no ESP32) remove `ESPPLAY.WMF`, `XMPLAY.WMF`
+and `SMBVFS.WMF`, so that MP3, WAV and XM go to the GS and AY players again.
 
-`software/FTVIEW.WMF` ([git.alexkorochinskiy.ru/alex/ftview](https://git.alexkorochinskiy.ru/alex/ftview),
-461f44d) shows pictures and video on the FT812: `.jpg`, `.png`, `.dls` (an FT812 display list), `.dxp`
-and `.avi` (full screen, with sound). Keys: PgDn / PgUp next / previous file, Esc back to WC.
-An `.avi` can not be left with a key (a known limit of the plugin): reset the machine.
+### FTVIEW.WMF: pictures and video on the FT812
 
-This FTVIEW no longer plays XM: the older FTVIEW of this folder (and the one of tslabs) registered
-`.xm` / `.xmz` too, and Wild Commander gives an extension to one plugin only. Do not keep the older
-FTVIEW next to XMPLAY.
+`.jpg`, `.png`, `.dls` (an FT812 display list), `.dxp` and `.avi`. An MJPEG `.avi` plays frame by frame
+with a panel (progress bar, time, where the sound goes: `GS`, `ESP` or `FT812`):
+- Space pause, Left / Right seek 10 s, Home from the start, Enter the list of the videos of the folder,
+  PgDn / PgUp next / previous file, Esc back to WC.
+- The sound: PCM 8 bit mono on the General Sound; else, with the ESP32 firmware above, on the ESP:
+  IMA ADPCM, PCM 8 / 16 bit, A-law, u-law, mono or stereo; else PCM 8 bit on the FT812. Any other video
+  (other sound, 23.976 fps, a frame over about 229 000 points such as 640x360) is played by the FT812
+  itself, without seek. `ftconv` of ftview-wmf converts a video for it (`--audio esp` for the ESP).
+- The FT812 mode: `FTVIEW.WMF -mode=N` in `WC/wc.ini` (default 7, 1024x768 at 64 MHz; 3 is 800x600 at
+  40 MHz; the table in the manual of ftview-wmf).
+- `.xm` / `.xmz` on the ESP32 when it stands before `XMPLAY.WMF` in `[PLUGINS]`.
 
-## TS-Conf: the viewer FTVIEW32.WMF with the AVI player (Mini G)
+### ESPPLAY.WMF: the audio player (Mini G)
 
-`software/FTVIEW32.WMF` is the FTVIEW of Alex Korochinskiy above with the AVI player of
-[Wild Commander Improved](https://github.com/andrewinsidelazarev/Wild-Commander-Improved) taken over
-for the stock Wild Commander 1.11, version 1.0.0
-([sources, releases and the manual](https://github.com/andykarpov/ftview-wmf)).
-- An MJPEG `.avi` plays frame by frame with a panel (progress bar, time), pause, seek and restart:
-  Space pause, Left / Right seek, Home from the start, Esc back to WC.
-- The sound: PCM 8 bit on General Sound; IMA ADPCM, PCM 16 bit, A-law, u-law on the ESP32-S3 (the
-  firmware of `firmware/esp32-s3/` above). A video it can not play so (other sound, 23.976 fps, a
-  frame over about 229 000 points such as 640x360) is played by the FT812 as before, without seek;
-  Esc leaves it now.
-- The FT812 runs 800x600 at 40 MHz by default (1024x768 at 64 MHz of the FTVIEW above gives green
-  and magenta specks on the Mini G). Another mode: `FTVIEW32.WMF -mode=N` in `WC/wc.ini`, N a mode of
-  the FT812 SDK (the table in the manual).
-- Pictures (`.jpg`, `.png`, `.dls`, `.dxp`) as in the FTVIEW above.
+Plays MP3, WAV, Ogg Vorbis, FLAC, AAC and M4A, play lists (M3U, M3U8, PLS) and internet radio from
+them on the ESP32-S3 of the Mini G shield, with a spectrum analyzer (16 bars) and L / R meters of the
+whole sound of the ESP. It needs the ESP firmware of `firmware/esp32-s3/` above; without it, the
+plugin says that the ESP has no player.
 
-It registers the same extensions as `FTVIEW.WMF`: copy it into the `WC` folder of SD card #2 and put
-`FTVIEW32.WMF` instead of `FTVIEW.WMF` into the `[PLUGINS]` of `WC/wc.ini` (only one of the two).
-
-## TS-Conf: the audio player ESPPLAY.WMF (Mini G)
-
-`software/ESPPLAY.WMF` is a Wild Commander plugin that plays MP3, WAV, Ogg Vorbis, FLAC, AAC and M4A,
-play lists (M3U, M3U8, PLS) and internet radio from them on the ESP32-S3 of the Mini G shield,
-version 1.3.0
-([sources, releases and the manual](https://github.com/andykarpov/espplay-wmf)), with a spectrum
-analyzer (16 bars) and L / R meters of the whole sound of the ESP. It needs the
-ESP firmware of `firmware/esp32-s3/` above. Without it, the plugin says that the ESP has no player.
-
-- Copy it into the `WC` folder of SD card #2.
-- Add `ESPPLAY.WMF` at the top of the `[PLUGINS]` section of `WC/wc.ini`, before other plugins
-  that open MP3 or WAV (`GSPLAYER.WMF`).
 - Enter on a `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.m3u`, `.m3u8` or `.pls` file plays it.
 - A play list plays its entries (paths relative to the list); an `http://` / `https://` entry is read
   by the ESP over Wi-Fi: a file of known size (an MP3 on a web server) plays with its length and seek
@@ -198,7 +176,53 @@ ESP firmware of `firmware/esp32-s3/` above. Without it, the plugin says that the
   - +/- or arrows up / down: volume;
   - A: the spectrum analyzer on / off (needs the firmware above of 2026-12-02; an older one: no analyzer);
   - Esc: back to WC.
-- Up to FLAC 48 kHz / 24 bit. WC reads the card at about 270 KB/s, so FLAC 96 kHz / 24 bit stutters.
+- Up to FLAC 48 kHz / 24 bit. The stock WC read the card at about 270 KB/s, and FLAC 96 kHz / 24 bit
+  stuttered there.
+
+### XMPLAY.WMF: the tracker player (Mini G)
+
+Plays `.xm`, `.xmz` (gzipped XM) and `.s3m` on the ESP32-S3 (the firmware of `firmware/esp32-s3/`
+above): the Z80 sends the file, the ESP plays it. A window shows the file, the state, the pattern, the
+row, the BPM, the time and a progress bar; at the end of a module the next file of the folder starts.
+- Keys:
+  - PgDn, Enter: next file;
+  - PgUp: previous file;
+  - Esc: stop and back to WC;
+  - Space: back to WC, the music goes on playing.
+- `XMPLAY.WMF -stoponerror=1` in `WC/wc.ini`: stop on a module the ESP can not play, instead of going
+  to the next file (to find the bad file of a collection).
+
+### VGMPLAY.WMF: the VGM player
+
+Plays VGM / VGZ on the sound chips of the TS-Conf core: OPL2 / OPL3 and the FM part of the OPL4, the
+wave part of the OPL4 (ZXM-MoonSound ports #7E / #7F), AY / YM. Based on
+[demyanenko-d/VGMPLAY.WMF](https://github.com/demyanenko-d/VGMPLAY.WMF). OPL3 VGMs were checked on the
+Mini G; OPL4 VGMs were not checked yet.
+
+### MOONPLAY.WMF: the MoonBlaster player
+
+Plays MoonBlaster `.mfm` (FM) and `.mwm` (wave) modules on the OPL4 of the TS-Conf core. Its source and
+licence were not found; the copy is the one of the SD card of our Mini G (checked under WC Improved on the Mini G).
+
+### SMBVFS.WMF: the SD card over SMB (Mini G)
+
+Start it from F10: it loads its server module into the ESP32 (firmware of `firmware/esp32-s3/` above)
+and shows the address; on a PC open `\\<the address>\share`. It reads the network from
+`/ZIFI/ZIFI.INI` in the root of the SD card (see the
+[README](https://git.alexkorochinskiy.ru/alex/SAMBA-Server) of SAMBA-Server). It needs Wild Commander
+Improved: its file calls go through `FILEX.WMF`.
+
+### For the classic Wild Commander 1.09..1.11
+
+The plugins for the stock WC (no FILEX API) are kept in their repositories:
+- ESPPLAY 1.3.0: [espplay-wmf `legacy`](https://github.com/andykarpov/espplay-wmf/tree/legacy),
+  [release v1.3.0](https://github.com/andykarpov/espplay-wmf/releases/tag/v1.3.0);
+- FTVIEW32 1.1.0 (the FTVIEW of Alex Korochinskiy with the AVI player, its own SD reader):
+  [ftview-wmf `legacy`](https://github.com/andykarpov/ftview-wmf/tree/legacy),
+  [release v1.1.0](https://github.com/andykarpov/ftview-wmf/releases/tag/v1.1.0);
+- FTVIEW of Alex Korochinskiy without XM: [alex/ftview](https://git.alexkorochinskiy.ru/alex/ftview);
+- `XMPLAY.WMF`, `VGMPLAY.WMF` and `MOONPLAY.WMF` of the zip run under the stock WC as well; `SMBVFS.WMF`
+  does not.
 
 ## TS-Conf: the Gopher browser karabas_gopher.spg
 

@@ -1,0 +1,84 @@
+{
+  "comment": "software/wc.zip: Wild Commander Improved with the plugins of Karabas Go. make_wc_zip.py reads this file; every input is pinned by its sha256.",
+  "version": "1.11i-2026-12-10-kg1",
+  "date": [2026, 12, 10, 0, 0, 0],
+  "base": {
+    "url": "https://github.com/andrewinsidelazarev/Wild-Commander-Improved/releases/download/v1.11i-2026-12-10/Wild-Commander-Improved-v1.11i-2026-12-10.zip",
+    "sha256": "c98cf9a0e0030f1de72e217d31a13e938f2ad24327fc57afe8d84414ca7dbc72"
+  },
+  "files": [
+    {
+      "path": "WC/FTVIEW.WMF",
+      "replaces": true,
+      "what": "FTVIEW 1.2.0i (andykarpov/ftview-wmf): FTView of WC Improved + the AVI sound on the ESP32 + -mode",
+      "url": "https://github.com/andykarpov/ftview-wmf/releases/download/v1.2.0i/FTVIEW.WMF",
+      "sha256": "5349451fc4262535639b50a800cf78aea2d176129fa1a83cb82face00d3c877b"
+    },
+    {
+      "path": "WC/ESPPLAY.WMF",
+      "what": "ESPPLAY 1.3.0i (andykarpov/espplay-wmf): MP3, WAV, OGG, FLAC, AAC, M4A, play lists on the ESP32",
+      "url": "https://github.com/andykarpov/espplay-wmf/releases/download/v1.3.0i/ESPPLAY.WMF",
+      "sha256": "99a3e9f80201ef83fcd22ca867ffb4b462c8565879491d8e8a979e70da26a803"
+    },
+    {
+      "path": "WC/XMPLAY.WMF",
+      "what": "XMPLAY of Alex Korochinskiy (git.alexkorochinskiy.ru/alex/xmplayer 168d6a7): XM, XMZ, S3M on the ESP32",
+      "url": "https://git.alexkorochinskiy.ru/alex/xmplayer/raw/commit/168d6a71bd012675f7f3c4783454f2598dbc3bc8/XMPLAY.WMF",
+      "sha256": "885c0cac4116d003a1ea00b37a7e3738a4d3fd3db1c1fa4b2cac02a89668c43e"
+    },
+    {
+      "path": "WC/VGMPLAY.WMF",
+      "what": "VGMPLAY v0.9.03-beta of Alex Korochinskiy (git.alexkorochinskiy.ru/alex/VGMPLAY.WMF f28caf5): VGM, VGZ on OPL3 / OPL4 / AY",
+      "url": "https://git.alexkorochinskiy.ru/alex/VGMPLAY.WMF/raw/commit/f28caf5cd0f0b795dbfeea22314c4adee3b18eb8/VGMPLAY.WMF",
+      "sha256": "d10b41b3078e4c567136847e54d1db2a1a38834a6a172460d5a65c354eaf1fa5"
+    },
+    {
+      "path": "WC/SMBVFS.WMF",
+      "what": "SMBVFS of Alex Korochinskiy (git.alexkorochinskiy.ru/alex/SAMBA-Server 86307a0, MIT): the SD card as an SMB share over the ESP32; needs /ZIFI/ZIFI.INI",
+      "url": "https://git.alexkorochinskiy.ru/alex/SAMBA-Server/raw/commit/86307a092d156b9bbf7b2c28f23bb533dd7b3dec/dist/SMBVFS.WMF",
+      "sha256": "03e764dc57ff228232bf4c6bacff9e5bb45befabd39bfa2c51ae4ed445cde2f6"
+    },
+    {
+      "path": "WC/MOONPLAY.WMF",
+      "what": "MoonSound Player by Dimon v0.01: MFM, MWM (MoonBlaster) on the OPL4; source and licence unknown, the copy of the user's SD card",
+      "local": "local/MOONPLAY.WMF",
+      "sha256": "420b60eb83e3e711b334743dad2421ec3eaf5e62d65c1bfb2f6e90946cc80312"
+    },
+    {
+      "path": "WC/LICENSES/SMBVFS.txt",
+      "url": "https://git.alexkorochinskiy.ru/alex/SAMBA-Server/raw/commit/86307a092d156b9bbf7b2c28f23bb533dd7b3dec/LICENSE",
+      "sha256": "89c38219c3a3a0dd687f95abdf143cf5da3d41e6e8c3fe61d10a73357cc4dbcb"
+    },
+    {
+      "path": "WC/LICENSES/SMBVFS-libsmb2-COPYING.txt",
+      "url": "https://git.alexkorochinskiy.ru/alex/SAMBA-Server/raw/commit/86307a092d156b9bbf7b2c28f23bb533dd7b3dec/licenses/libsmb2-COPYING",
+      "sha256": "137e82ca45e22ffeb830326673ed469234732a0573feef0457dccadfe3e15146"
+    },
+    {
+      "path": "WC/LICENSES/SMBVFS-libsmb2-LGPL-2.1.txt",
+      "url": "https://git.alexkorochinskiy.ru/alex/SAMBA-Server/raw/commit/86307a092d156b9bbf7b2c28f23bb533dd7b3dec/licenses/libsmb2-LGPL-2.1.txt",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    {
+      "path": "WC/LICENSES/Wild-Commander-Improved.txt",
+      "url": "https://git.alexkorochinskiy.ru/alex/SAMBA-Server/raw/commit/86307a092d156b9bbf7b2c28f23bb533dd7b3dec/licenses/Wild-Commander-Improved.txt",
+      "sha256": "936e7254db19e3d6ebb4b09963dbe018bf83839adfe6ce309efc12661eafd093"
+    }
+  ],
+  "ini": {
+    "comment": "Lines put into [PLUGINS] of WC/wc.ini right after this line; the order gives the extensions: a file type goes to the first plugin that lists it.",
+    "after": "PLM.WMF",
+    "add": ["ESPPLAY.WMF", "XMPLAY.WMF", "MOONPLAY.WMF", "VGMPLAY.WMF", "SMBVFS.WMF"]
+  },
+  "owners": {
+    "comment": "Checked after the ini edit: the plugin that gets each of these extensions.",
+    "MP3": "ESPPLAY.WMF", "WAV": "ESPPLAY.WMF", "OGG": "ESPPLAY.WMF", "FLA": "ESPPLAY.WMF",
+    "AAC": "ESPPLAY.WMF", "M4A": "ESPPLAY.WMF", "M3U": "ESPPLAY.WMF", "PLS": "ESPPLAY.WMF",
+    "XM": "XMPLAY.WMF", "XMZ": "XMPLAY.WMF", "S3M": "XMPLAY.WMF",
+    "MFM": "MOONPLAY.WMF", "MWM": "MOONPLAY.WMF",
+    "VGM": "VGMPLAY.WMF", "VGZ": "VGMPLAY.WMF",
+    "AVI": "FTVIEW.WMF", "JPG": "FTVIEW.WMF", "PNG": "FTVIEW.WMF",
+    "MOD": "GSPLAYER.WMF", "MID": "GSPLAYER.WMF", "PT3": "WPLAYER.WMF"
+  },
+  "max_plugins": 32
+}
