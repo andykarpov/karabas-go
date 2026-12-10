@@ -72,6 +72,19 @@ def edit_ini(ini, after, add):
     return eol.join(lines)
 
 
+def set_lines(ini, lines):
+    """Replaces the [PLUGINS] line of each plugin of `lines` (its options)."""
+    eol = b'\r\n' if b'\r\n' in ini else b'\r'
+    out = ini.split(eol)
+    for new in lines:
+        name = plugin_name(new.encode('ascii'))
+        at = [i for i, l in enumerate(out) if (plugin_name(l) or '').upper() == name.upper()]
+        if len(at) != 1:
+            sys.exit('wc.ini: line %s found %d times' % (name, len(at)))
+        out[at[0]] = new.encode('ascii')
+    return eol.join(out)
+
+
 def plugin_name(line):
     """The file name of a [PLUGINS] line, None for an empty or comment line."""
     line = line.split(b';')[0].strip()
@@ -121,6 +134,7 @@ def build(cfg, cache):
         upper = {k.upper(): k for k in files}
     ini_path = upper['WC/WC.INI']
     files[ini_path] = edit_ini(files[ini_path], cfg['ini']['after'], cfg['ini']['add'])
+    files[ini_path] = set_lines(files[ini_path], cfg['ini'].get('set', []))
     files['KARABAS.TXT'] = readme(cfg).encode('ascii')
 
     # checks of the [PLUGINS] list against the files
@@ -166,6 +180,7 @@ def readme(cfg):
             lines.append('  %s: %s' % (f['path'], f['what']))
     lines += ['',
               'Their lines in [PLUGINS] of WC/wc.ini: ' + ', '.join(cfg['ini']['add']) + '.',
+              'Changed lines: ' + ', '.join(cfg['ini'].get('set', [])) + '.',
               'WC takes at most %d plugins: remove a line to add another one.' % cfg['max_plugins'],
               'The manual: docs/howto.md of github.com/andykarpov/karabas-go.',
               '']
