@@ -125,8 +125,7 @@ Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PL
 
 | Plugin | What | Files |
 |---|---|---|
-| `ESPPLAY.WMF` 1.3.0i | audio player on the ESP32 (Mini G), [andykarpov/espplay-wmf](https://github.com/andykarpov/espplay-wmf) | `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.m3u`, `.pls` |
-| `XMPLAY.WMF` | tracker player on the ESP32 (Mini G), Alex Korochinskiy, [xmplayer](https://git.alexkorochinskiy.ru/alex/xmplayer) 168d6a7 | `.xm`, `.xmz`, `.s3m` |
+| `ESPPLAY.WMF` 1.4.0i | audio and tracker player on the ESP32 (Mini G), [andykarpov/espplay-wmf](https://github.com/andykarpov/espplay-wmf) | `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.m3u`, `.pls`, `.xm`, `.xmz`, `.s3m`, `.mod` |
 | `MOONPLAY.WMF` | MoonSound Player by Dimon v0.01: MoonBlaster on the OPL4 | `.mfm`, `.mwm` |
 | `VGMPLAY.WMF` | VGM player, Alex Korochinskiy, [VGMPLAY.WMF](https://git.alexkorochinskiy.ru/alex/VGMPLAY.WMF) v0.9.03-beta | `.vgm`, `.vgz` |
 | `SMBVFS.WMF` | the SD card as an SMB share over the ESP32 (Mini G), Alex Korochinskiy, [SAMBA-Server](https://git.alexkorochinskiy.ru/alex/SAMBA-Server) 86307a0 (MIT; libsmb2, LGPL-2.1: `WC/LICENSES`) | F10 menu |
@@ -136,10 +135,11 @@ Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PL
 AVI on the ESP32 and the FT812 mode option.
 
 A file type goes to the first plugin of `[PLUGINS]` that lists it: that is why the lines above stand
-before `GSPLAYER.WMF` and `WPLAYER.WMF` (MP3, WAV, M3U, MFM, MWM) and before `FTVIEW.WMF` (XM, XMZ).
-WC takes at most 32 plugins, and the zip has 32 lines: remove one to add another (or switch plugins on
-and off with "WC Setup" in F10). On a Karabas Go or Mini (no ESP32) remove `ESPPLAY.WMF`, `XMPLAY.WMF`
-and `SMBVFS.WMF`, so that MP3, WAV and XM go to the GS and AY players again.
+before `GSPLAYER.WMF` and `WPLAYER.WMF` (MP3, WAV, M3U, MOD, MFM, MWM) and before `FTVIEW.WMF` (XM, XMZ).
+WC takes at most 32 plugins, and the zip has 31 lines: one more fits (or switch plugins on and off with
+"WC Setup" in F10). On a Karabas Go or Mini (no ESP32) remove `ESPPLAY.WMF` and `SMBVFS.WMF`, so that
+MP3, WAV and MOD go to the GS and AY players again (XM then goes to `FTVIEW.WMF`, which needs the ESP32
+too).
 
 ### FTVIEW.WMF: pictures and video on the FT812
 
@@ -154,16 +154,17 @@ with a panel (progress bar, time, where the sound goes: `GS`, `ESP` or `FT812`):
 - The FT812 mode: `FTVIEW.WMF -mode=N` in `WC/wc.ini`. The `wc.ini` of the zip has `-mode=3`
   (800x600 at 40 MHz: every monitor takes it, and the FT812 runs within its data sheet); without the
   option the mode is 7 (1024x768 at 64 MHz). The table is in the manual of ftview-wmf.
-- `.xm` / `.xmz` on the ESP32 when it stands before `XMPLAY.WMF` in `[PLUGINS]`.
+- `.xm` / `.xmz` on the ESP32 when it stands before `ESPPLAY.WMF` in `[PLUGINS]` (in the zip it does not).
 
 ### ESPPLAY.WMF: the audio player (Mini G)
 
 Plays MP3, WAV, Ogg Vorbis, FLAC, AAC and M4A, play lists (M3U, M3U8, PLS) and internet radio from
-them on the ESP32-S3 of the Mini G shield, with a spectrum analyzer (16 bars) and L / R meters of the
-whole sound of the ESP. It needs the ESP firmware of `firmware/esp32-s3/` above; without it, the
+them, and tracker modules (XM, XMZ, S3M, MOD), on the ESP32-S3 of the Mini G shield, with a spectrum
+analyzer (16 bars) and L / R meters of the whole sound of the ESP. It needs the ESP firmware of `firmware/esp32-s3/` above; without it, the
 plugin says that the ESP has no player.
 
-- Enter on a `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.m3u`, `.m3u8` or `.pls` file plays it.
+- Enter on a `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.m3u`, `.m3u8`, `.pls`, `.xm`, `.xmz`,
+  `.s3m` or `.mod` file plays it.
 - A play list plays its entries (paths relative to the list); an `http://` / `https://` entry is read
   by the ESP over Wi-Fi: a file of known size (an MP3 on a web server) plays with its length and seek
   (HTTP Range; a server without ranges plays it without seek), a stream without a size is a radio
@@ -179,19 +180,12 @@ plugin says that the ESP has no player.
   - Esc: back to WC.
 - Up to FLAC 48 kHz / 24 bit. The stock WC read the card at about 270 KB/s, and FLAC 96 kHz / 24 bit
   stuttered there.
-
-### XMPLAY.WMF: the tracker player (Mini G)
-
-Plays `.xm`, `.xmz` (gzipped XM) and `.s3m` on the ESP32-S3 (the firmware of `firmware/esp32-s3/`
-above): the Z80 sends the file, the ESP plays it. A window shows the file, the state, the pattern, the
-row, the BPM, the time and a progress bar; at the end of a module the next file of the folder starts.
-- Keys:
-  - PgDn, Enter: next file;
-  - PgUp: previous file;
-  - Esc: stop and back to WC;
-  - Space: back to WC, the music goes on playing.
-- `XMPLAY.WMF -stoponerror=1` in `WC/wc.ini`: stop on a module the ESP can not play, instead of going
-  to the next file (to find the bad file of a collection).
+- Modules (the work of `XMPLAY.WMF` of Alex Korochinskiy, which the zip no longer has) need the ESP
+  firmware of 2026-12-08 or newer (its stream loaders of XM and MOD). The window shows the song name,
+  the tracker, channels / instruments / patterns, then the position, pattern, row, BPM, the time and
+  the length of the song. One pass of the song, then the next file; S pauses; no seek or volume (the
+  tracker of the ESP has none for the Z80). A module too big for the memory of the ESP (a 3.3 MB XM of
+  32 channels) shows `Too big for ESP32` and the next file starts.
 
 ### VGMPLAY.WMF: the VGM player
 
@@ -222,8 +216,8 @@ The plugins for the stock WC (no FILEX API) are kept in their repositories:
   [ftview-wmf `legacy`](https://github.com/andykarpov/ftview-wmf/tree/legacy),
   [release v1.1.1](https://github.com/andykarpov/ftview-wmf/releases/tag/v1.1.1);
 - FTVIEW of Alex Korochinskiy without XM: [alex/ftview](https://git.alexkorochinskiy.ru/alex/ftview);
-- `XMPLAY.WMF`, `VGMPLAY.WMF` and `MOONPLAY.WMF` of the zip run under the stock WC as well; `SMBVFS.WMF`
-  does not.
+- XMPLAY of Alex Korochinskiy: [alex/xmplayer](https://git.alexkorochinskiy.ru/alex/xmplayer);
+- `VGMPLAY.WMF` and `MOONPLAY.WMF` of the zip run under the stock WC as well; `SMBVFS.WMF` does not.
 
 ## TS-Conf: the Gopher browser karabas_gopher.spg
 
