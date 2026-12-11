@@ -1,7 +1,7 @@
 {
   "comment": "software/wc.zip: Wild Commander Improved with the plugins of Karabas Go. make_wc_zip.py reads this file; every input is pinned by its sha256.",
-  "version": "1.11i-2026-12-10-kg6",
-  "date": [2026, 12, 10, 0, 0, 0],
+  "version": "1.11i-2026-12-11-kg7",
+  "date": [2026, 12, 11, 0, 0, 0],
   "base": {
     "url": "https://github.com/andrewinsidelazarev/Wild-Commander-Improved/releases/download/v1.11i-2026-12-10/Wild-Commander-Improved-v1.11i-2026-12-10.zip",
     "sha256": "c98cf9a0e0030f1de72e217d31a13e938f2ad24327fc57afe8d84414ca7dbc72"
@@ -17,9 +17,9 @@
     {
       "path": "WC/WPLAYER.WMF",
       "replaces": true,
-      "what": "WPLAYER 1.91 of KOSHI built from source for WC Improved (1.89 + the 1.91 changes recovered from his binary: PT3/VTX in files over 20 KB, ASC / PT1 / PT2 / STC / STP detection, playlist N/count; Wild-Commander-Improved PR #14, andykarpov fork a731729, not merged upstream yet)",
-      "url": "https://raw.githubusercontent.com/andykarpov/Wild-Commander-Improved/a731729e1bd51f3e58dfbb80749f05975787cfdf/exe/WC/WPLAYER.WMF",
-      "sha256": "edbde8d55bb04f9657ea966aeee9de1661b34f276cdef8f4da7155db31c9f618"
+      "what": "WPLAYER 1.91 of KOSHI built from source for WC Improved (1.89 + the 1.91 changes recovered from his binary: PT3/VTX in files over 20 KB, ASC / PT1 / PT2 / STC / STP detection, playlist N/count; review of PR #14: its 512-byte buffer in the plugin, not in the system page of WC at #5D00, the buffer after the file cleared only for files under 24 KB, playlist forward by default; Wild-Commander-Improved PR #14, andykarpov fork a3e9b05, not merged upstream yet)",
+      "url": "https://raw.githubusercontent.com/andykarpov/Wild-Commander-Improved/a3e9b051d5b50d96f5736e3b8786228125b08256/exe/WC/WPLAYER.WMF",
+      "sha256": "1b976a86122ef4d2c38115cb56427d70c0d3b4dd78a5b8ae0f27cf21489e467f"
     },
     {
       "path": "WC/TAPM.WMF",
