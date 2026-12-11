@@ -26,6 +26,12 @@ one stops with "Boot file not found"):
 - Copy the `.uf2` of the board to the mounted `RPI-RP2` drive
 - Wait a bit until it reboots: the core browser (`boot.kg`) starts
 
+No picture after the board is built: the core browser `boot.kg` keeps its code and screen in
+the SRAM and does not start with a faulty SRAM line. Rename `boot.kg` to `boot_old.kg` and copy
+`boardtest.kg` to `boot.kg`: the board test then starts at power on and names what is wrong
+(SRAM / SDRAM lines, SD cards, RTC and so on; Ctrl+Alt+Backspace starts it again). Rename the
+files back afterwards (with a card reader, or over the USB mass storage of the board).
+
 A board that already runs a firmware can also be put into BOOTSEL without the button: the
 `bootsel` button action of a core, or `AT+KARABAS=boot` on its USB serial port.
 
