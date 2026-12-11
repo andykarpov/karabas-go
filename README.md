@@ -27,6 +27,12 @@ per core for every board), the firmware of the board from `firmware/`:
 The `.kg` cores need the firmware 26110415 or later; an older firmware stops with "Boot file not
 found".
 
+No picture after the board is built: the core browser `boot.kg` keeps its code and screen in
+the SRAM and does not start with a faulty SRAM line. Rename `boot.kg` to `boot_old.kg` and copy
+`boardtest.kg` to `boot.kg`: the board test then starts at power on and names what is wrong
+(SRAM / SDRAM lines, SD cards, RTC and so on; Ctrl+Alt+Backspace starts it again). Rename the
+files back afterwards (with a card reader, or over the USB mass storage of the board).
+
 [Karabas Flasher](https://github.com/xdemax/kgff) (kgff, by xdemax, MIT; Windows, Linux, macOS)
 does it in one window: it downloads the firmware and the cores of this repository, flashes the
 RP2040 firmware, replaces the `.kg` cores on SD card #1 (the old ones go to a backup folder),
