@@ -122,7 +122,7 @@ Before flashing it over an older build:
 ## TS-Conf: Wild Commander (software/wc.zip)
 
 `software/wc.zip` is [Wild Commander Improved](https://github.com/andrewinsidelazarev/Wild-Commander-Improved)
-v1.11i of 2026-12-10 (Andrew Lazarev, MIT) with the plugins of the Karabas boards. Unpack it into the
+v1.11i of 2026-12-11 (Andrew Lazarev, MIT) with the plugins of the Karabas boards. Unpack it into the
 root of SD card #2: `boot.$C` and the folder `WC`. Unpacking replaces `WC/wc.ini`: if you changed
 yours, keep it (save it before, put it back after) and add the lines below by hand. `KARABAS.TXT` in it lists what was added. `software/wc/make_wc_zip.py` makes the
 zip from the releases listed in `software/wc/wc.json`, each pinned by its sha256.
@@ -140,19 +140,17 @@ Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PL
 ([andykarpov/ftview-wmf](https://github.com/andykarpov/ftview-wmf)): the same viewer with the sound of an
 AVI on the ESP32 and the FT812 mode option.
 
-`boot.$C`, `WPLAYER.WMF`, `TAPM.WMF`, `GSPLAYER.WMF` and `MOUNTER.WMF` are newer than the release of
-WC Improved (pull requests #13 to #17 there, not merged yet):
-- `boot.$C` adds the plugin API of WC 1.11 of KOSHI: the table of functions at `#6026` and function 82
-  (the progress bar of a play list).
-- `WPLAYER.WMF` is WPLAYER 1.91 of KOSHI built from source: PT3 / VTX inside files over 20 KB, better
-  detection of ASC, PT1, PT2, STC and STP, "N/count" in the play list. Its play list goes forward
-  unless `wc.ini` gives another `-mode=` (backward, shuffle).
-- `TAPM.WMF` is TAPM 0.69 of KOSHI: a TAP is loaded in as many pages as it takes, up to 512 KB.
-- `GSPLAYER.WMF` is his Sound Player 0.998 (MOD, WAV, MP3 on the GS, MIDI, DMM). Its MIDI goes out
-  through the first AY (`-midi_chip=1` in `wc.ini`): the MIDI out of the Karabas boards is on port A
-  of the first chip. F1 in the player switches the chip too.
-- `MOUNTER.WMF` is his TR-DOS Mounter 1.65: QC 3.20, the boot page by the memory size (128 / 512 KB),
-  and the RS-232 drives below.
+The release of WC Improved of 2026-12-11 already has the work of KOSHI's WC 1.11 brought over from
+this project: the plugin API of `#6026` and function 82 (the progress bar of a play list) in `boot.$C`,
+Wild Player 1.92 (`WPLAYER.WMF`: KOSHI's 1.91 + MTC containers, FM bars for TFC; its play list goes
+forward unless `wc.ini` gives another `-mode=`), TAPM 0.69 and TR-DOS Mounter 1.65 (QC 3.20, the boot
+page by the memory size, the RS-232 drives below). A `wc.ini` line without options gives the plugin
+no options now (before, it got those of the line above).
+
+`GSPLAYER.WMF` is newer than that release (pull request #16 there, not merged yet): KOSHI's Sound
+Player 0.998 (MOD, WAV, MP3 on the GS, MIDI, DMM). Its MIDI goes out through the first AY
+(`-midi_chip=1` in `wc.ini`): the MIDI out of the Karabas boards is on port A of the first chip. F1 in
+the player switches the chip too.
 
 A file type goes to the first plugin of `[PLUGINS]` that lists it: that is why the lines above stand
 before `GSPLAYER.WMF` and `WPLAYER.WMF` (MP3, WAV, M3U, MOD, MFM, MWM) and before `FTVIEW.WMF` (XM, XMZ).
