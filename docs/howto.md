@@ -139,7 +139,8 @@ WC Improved (pull requests #13 to #17 there, not merged yet):
 - `boot.$C` adds the plugin API of WC 1.11 of KOSHI: the table of functions at `#6026` and function 82
   (the progress bar of a play list).
 - `WPLAYER.WMF` is WPLAYER 1.91 of KOSHI built from source: PT3 / VTX inside files over 20 KB, better
-  detection of ASC, PT1, PT2, STC and STP, "N/count" in the play list.
+  detection of ASC, PT1, PT2, STC and STP, "N/count" in the play list. Its play list goes forward
+  unless `wc.ini` gives another `-mode=` (backward, shuffle).
 - `TAPM.WMF` is TAPM 0.69 of KOSHI: a TAP is loaded in as many pages as it takes, up to 512 KB.
 - `GSPLAYER.WMF` is his Sound Player 0.998 (MOD, WAV, MP3 on the GS, MIDI, DMM). Its MIDI goes out
   through the first AY (`-midi_chip=1` in `wc.ini`): the MIDI out of the Karabas boards is on port A
