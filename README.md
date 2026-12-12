@@ -153,6 +153,7 @@ FPGA cores:
 
 - Boot Menu Core: https://github.com/andykarpov/karabas-go-core-menu
 - Karabas Board Test Core (the test of every part of the board: SRAM / SDRAM in hardware, SD cards, CF, FT812, Wi-Fi, sound, video, input; Auto and Loop runs; in place of the old Test and SDRAM test cores): https://github.com/andykarpov/karabas-go-core-boardtest
+- Karabas ESP Flash Core (writes ESP8266 NonOS AT 1.7.6 into the Wi-Fi module of the board through its ROM loader, no PC needed: ROM loader at 115200 or the esptool stub at 921600 with MD5 check; Mini G needs one GPIO0 wire, pictures in its README): https://github.com/andykarpov/karabas-go-core-espflash
 - TS-Conf Core: https://github.com/andykarpov/karabas-go-core-tsconf
 - ZX Spectrum Next Core: https://github.com/andykarpov/karabas-go-core-next
 - Karabas Pro Core: https://github.com/andykarpov/karabas-go-core-profi

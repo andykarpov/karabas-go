@@ -23,6 +23,7 @@
         {"file": "gigatron.kg",  "repo": "andykarpov/karabas-go-core-gigatron",   "branch": "master",  "path": "src/gigatron.kg", "group": "Computers"},
         {"file": "gameboy.kg",   "repo": "andykarpov/karabas-go-core-gameboy",    "branch": "master",  "path": "src/gameboy.kg", "group": "Consoles"},
         {"file": "boardtest.kg", "repo": "andykarpov/karabas-go-core-boardtest",  "branch": "master",  "path": "src/boardtest.kg", "group": "Utilities"},
+        {"file": "espflash.kg",  "repo": "andykarpov/karabas-go-core-espflash",   "branch": "master",  "path": "src/espflash.kg", "group": "Utilities"},
         {"file": "boot.kg",      "repo": "andykarpov/karabas-go-core-menu",       "branch": "master",  "path": "src/boot.kg"},
         {"file": "linux.kg",     "repo": "andykarpov/karabas-go-core-linux",      "release": "linux.kg", "group": "Computers"},
         {"file": "macplus.kg",   "repo": "andykarpov/karabas-go-core-macplus",    "branch": "master",  "path": "src/macplus.kg", "group": "Computers"},
