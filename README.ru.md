@@ -70,7 +70,7 @@ SDRAM, SD-карты, RTC и т. д.; Ctrl+Alt+Backspace запускает ег
 | --- | --- |
 | `cores/` | ядра, `*.kg` (один файл для всех плат) |
 | `firmware/` | прошивка RP2040 для каждой платы; `esp32-s3/` — прошивка ESP32-S3 шилда Mini G |
-| `software/` | дополнительные файлы для ядер (`TBBLUE.FW` для ZX Next, `esxdos/NMI.SYS` браузера Bob Fossil, `esxdos/RTC.SYS`, плагины, `unicard/` — Unicard Manager для ядра Sharp MZ) |
+| `software/` | дополнительные файлы для ядер (`TBBLUE.FW` для ZX Next, `esxdos/NMI.SYS` браузера Bob Fossil, `esxdos/RTC.SYS`, плагины, Gopher-браузеры `karabas_gopher.spg` и `gopher_esp32.spg` для TS-Conf, `wc.zip` — Wild Commander Improved с плагинами плат (его собирает `wc/make_wc_zip.py`), `unicard/` — Unicard Manager для ядра Sharp MZ) |
 | `docs/go/`, `docs/mini/` | схемы (PDF), интерактивные BOM, рендеры; `docs/mini/revF_mod.md` — доработка тактирования FT812 на Mini rev.C, D, F; `docs/mini/revG2_mod.md` — доработка ~CS SDRAM на rev.G2 |
 | `pcb/go/`, `pcb/mini/` | гербер-файлы каждой ревизии, `PCB_CHANGELOG.md` |
 | `case/go/`, `case/mini/` | 3D-модели корпусов |
@@ -153,6 +153,7 @@ SDRAM, SD-карты, RTC и т. д.; Ctrl+Alt+Backspace запускает ег
 
 - Загрузочное меню: https://github.com/andykarpov/karabas-go-core-menu
 - Karabas Board Test (проверка всех узлов платы: SRAM / SDRAM аппаратно, SD-карты, CF, FT812, Wi-Fi, звук, видео, ввод; прогоны Auto и Loop; вместо старых тестового ядра и теста SDRAM): https://github.com/andykarpov/karabas-go-core-boardtest
+- Karabas ESP Flash (записывает ESP8266 NonOS AT 1.7.6 в Wi-Fi-модуль платы через его ROM-загрузчик, без ПК: ROM-загрузчик на 115200 или заглушка esptool на 921600 с проверкой MD5; на Mini G нужен один провод к GPIO0, картинки в его README): https://github.com/andykarpov/karabas-go-core-espflash
 - TS-Conf: https://github.com/andykarpov/karabas-go-core-tsconf
 - ZX Spectrum Next: https://github.com/andykarpov/karabas-go-core-next
 - Karabas Pro: https://github.com/andykarpov/karabas-go-core-profi
@@ -160,11 +161,14 @@ SDRAM, SD-карты, RTC и т. д.; Ctrl+Alt+Backspace запускает ег
 - PCXT: https://github.com/andykarpov/karabas-go-core-pcxt
 - NES: https://github.com/andykarpov/karabas-go-core-nes
 - SNES: https://github.com/andykarpov/karabas-go-core-snes
+- Sega Mega Drive / Genesis: https://github.com/andykarpov/karabas-go-core-sega
 - Семейство Радио-86РК (РК86, Микроша, Апогей, Партнёр, Микро-80): https://github.com/andykarpov/karabas-go-core-rk
 - Alf: https://github.com/andykarpov/karabas-go-core-alf
 - MSX1: https://github.com/andykarpov/karabas-go-core-msx
 - MSX2 / MSX2+: https://github.com/andykarpov/karabas-go-core-msx2
 - ZX Evolution BaseConf: https://github.com/andykarpov/karabas-go-core-baseconf
+- Pentagon-4096 (4 МБ, все его видеорежимы и порты BIOS, GS, OPL4, Nemo IDE): https://github.com/andykarpov/karabas-go-core-p4096
+- PetersPlus Sprinter Sp2000 (BIOS 3.06, Estex DSS с образов жёсткого диска / дискет, конфигурации ACEX, в том числе Thunder in the Deep): https://github.com/andykarpov/karabas-go-core-sprinter
 - УКНЦ (МС-0511): https://github.com/andykarpov/karabas-go-core-uknc
 - Орион-128: https://github.com/andykarpov/karabas-go-core-orion128
 - Орион-ПРО: https://github.com/andykarpov/karabas-go-core-orionpro
@@ -176,6 +180,7 @@ SDRAM, SD-карты, RTC и т. д.; Ctrl+Alt+Backspace запускает ег
 - Commodore VIC-20: https://github.com/andykarpov/karabas-go-core-vic20
 - Commodore 64: https://github.com/xdemax/karabas-go-core-c64
 - Apple Macintosh Plus: https://github.com/andykarpov/karabas-go-core-macplus
+- Acorn Archimedes (RISC OS 3.11, нужен свой образ ПЗУ): https://github.com/andykarpov/karabas-go-core-archie
 - Apple //e: https://github.com/andykarpov/karabas-go-core-apple2
 - Atari 2600 VCS: https://github.com/andykarpov/karabas-go-core-atari2600
 - Atari 7800 ProSystem (ядро k7800 из MiSTer; картриджи .a78, POKEY, свой BIOS по желанию): https://github.com/andykarpov/karabas-go-core-atari7800
@@ -203,9 +208,11 @@ SDRAM, SD-карты, RTC и т. д.; Ctrl+Alt+Backspace запускает ег
 - Gigatron TTL (TTL-микрокомпьютер Марселя ван Кервинка и Вальтера Белгерса; программы .gt1 с SD-карты): https://github.com/andykarpov/karabas-go-core-gigatron
 - Вектор-06Ц (3 МГц с точными тактами ожидания, квазидиск, дискеты .fdd, AY, лента .wav; 576p с кадром оригинала): https://github.com/andykarpov/karabas-go-core-vector06c
 - Океан-240.2 (по схеме реплики; модели 240.2 / Turbo / Test, электронный диск на SD-карте, лента .wav, последовательный порт на USB): https://github.com/andykarpov/karabas-go-core-ocean240
+- Sega Master System / Game Gear / SG-1000 / SC-3000 (ядро MiSTer; FM-звук, клавиатура SK-1100, сохранения на SD-карте; нужна прошивка 26112702+): https://github.com/andykarpov/karabas-go-core-sms
 - Game Boy / Game Boy Color (ядро MiSTer; все мапперы, сохранения и часы MBC3 на SD-карте, палитры DMG, коррекция цвета GBC; 800x600): https://github.com/andykarpov/karabas-go-core-gameboy
 - Colour Maximite (оригинальный MMBasic 4.5 на софт-процессоре VexRiscv; диск A: и образ SD-карты, часы платы, звук, консоль по USB; MMBasic © Geoff Graham): https://github.com/andykarpov/karabas-go-core-maximite
 - FastTracker II (ft2-clone от 8bitbubsy на софт-процессоре VexRiscv с 64-голосым блоком звука в RTL; Disk Op на карте SD2, ввод с USB MIDI клавиатуры; графика CC BY-NC-SA 4.0): https://github.com/andykarpov/karabas-go-core-ft2
+- DX7 x8 (восемь тон-генераторов Yamaha DX7, как в TX816: побитно точный FM-движок в RTL на 128 шестиоператорных голосов, софт-процессор VexRiscv с микшером перформансов, редактором голосов и библиотекарем банков; USB MIDI клавиатура, USB MIDI SysEx на ПК (прошивка MCU 26120517+), реверберация; банки голосов и перформансы MiniDexed на карте SD2): https://github.com/andykarpov/karabas-go-core-dx7
 - Project Oberon (Вирт / Гуткнехт, Revised Edition 2013: рабочая станция на RISC5, 1024x768 монохромный, мышь, файловая система Oberon в образе на SD-карте (`oberon-disk.zip` в его релизах), RS-232 по USB): https://github.com/andykarpov/karabas-go-core-oberon
 - SAM Coupé (ядро MiSTer: 512 КБ + 4 МБ, турбо до 24 МГц, два дисковода с образами MGT / IMG / EDSK на SD-карте, SAA1099, свободный SID, мышь, MIDI-выход; ПЗУ 3.0 встроено с разрешения Dr Andy Wright): https://github.com/andykarpov/karabas-go-core-samcoupe
 - Commander X16 (vinej/X16_Mister + оригинальная VERA: 65C816 или 65C02 на 8 МГц, 2 МБ банковой RAM, YM2151 + PSG / PCM, SD-карта в слоте платы или файлом-образом, картриджи `.crt` / `.bin`, NVRAM в файле, MIDI-выход; свой `rom.bin` из x16-rom в `/x16`): https://github.com/andykarpov/karabas-go-core-x16
