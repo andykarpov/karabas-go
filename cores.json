@@ -28,6 +28,7 @@
         {"file": "linux.kg",     "repo": "andykarpov/karabas-go-core-linux",      "release": "linux.kg", "group": "Computers"},
         {"file": "macplus.kg",   "repo": "andykarpov/karabas-go-core-macplus",    "branch": "master",  "path": "src/macplus.kg", "group": "Computers"},
         {"file": "musicplayer.kg", "repo": "xdemax/karabas-go-core-player",      "release": "musicplayer.kg", "group": "Utilities"},
+        {"file": "cubicplayer.kg", "repo": "Activator-RFG/karabas-cubic-player", "release": "cubicplayer.kg", "group": "Utilities"},
         {"file": "maximite.kg",  "repo": "andykarpov/karabas-go-core-maximite",   "branch": "master",  "path": "src/maximite.kg", "group": "Computers"},
         {"file": "ft2.kg",       "repo": "andykarpov/karabas-go-core-ft2",        "branch": "master",  "path": "src/ft2.kg", "group": "Utilities"},
         {"file": "dx7.kg",       "repo": "andykarpov/karabas-go-core-dx7",        "branch": "master",  "path": "src/dx7.kg", "group": "Utilities"},

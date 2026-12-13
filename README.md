@@ -187,6 +187,7 @@ FPGA cores:
 - Atari Lynx Core (the MiSTer AtariLynx core; .lnx cartridges with your own boot ROM, BS93 homebrew, screen rotation): https://github.com/andykarpov/karabas-go-core-lynx
 - Atari 800XL Core: https://github.com/xdemax/karabas-go-core-atari800
 - Music Player Core (MOD / XM / S3M / IT / PT3 / PT2 / STC, MP3 experimental; Go and Mini G): https://github.com/xdemax/karabas-go-core-player
+- Cubic Player Core (an Open Cubic Player-like music player on a VexRiscv soft CPU: 67 formats, trackers on a 32-voice hardware mixer, OPL3 / AY / SID in the FPGA, MIDI on the SAM2695 or SF2, MP3 / FLAC / OGG; files from the SD2 card; Go only): https://github.com/Activator-RFG/karabas-cubic-player
 - Amstrad CPC 464 / 664 / 6128 Core: https://github.com/andykarpov/karabas-go-core-cpc
 - BBC Micro Model B / Master 128 Core: https://github.com/andykarpov/karabas-go-core-bbc
 - Bandai WonderSwan / WonderSwan Color Core: https://github.com/andykarpov/karabas-go-core-wonderswan

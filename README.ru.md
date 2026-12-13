@@ -182,6 +182,7 @@ SDRAM, SD-карты, RTC и т. д.; Ctrl+Alt+Backspace запускает ег
 - Atari Lynx (ядро AtariLynx из MiSTer; картриджи .lnx со своим boot ROM, homebrew BS93, поворот экрана): https://github.com/andykarpov/karabas-go-core-lynx
 - Atari 800XL: https://github.com/xdemax/karabas-go-core-atari800
 - Music Player (MOD / XM / S3M / IT / PT3 / PT2 / STC, MP3 экспериментально; Go и Mini G): https://github.com/xdemax/karabas-go-core-player
+- Cubic Player (музыкальный плеер в духе Open Cubic Player на софт-процессоре VexRiscv: 67 форматов, трекерные модули на 32-голосом аппаратном микшере, OPL3 / AY / SID в ПЛИС, MIDI на SAM2695 или SF2, MP3 / FLAC / OGG; файлы с карты SD2; только Go): https://github.com/Activator-RFG/karabas-cubic-player
 - Amstrad CPC 464 / 664 / 6128: https://github.com/andykarpov/karabas-go-core-cpc
 - BBC Micro Model B / Master 128: https://github.com/andykarpov/karabas-go-core-bbc
 - Bandai WonderSwan / WonderSwan Color: https://github.com/andykarpov/karabas-go-core-wonderswan
