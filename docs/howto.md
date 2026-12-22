@@ -54,8 +54,8 @@ The firmware in `firmware/esp32-s3/` (2026-12-22) is ZiFi32 of the fork of Alex 
 based on tslabs/zx-evo `pentevo/esp32`), his release `2026.12.15-quiet`: `main`
 [291e907](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/291e907) with the code of our
 PRs #1-#9, built by its `tools/build_release.py` (ESP-IDF v6.1, the Doom options, no logs; the same
-sources as his `firmware/`). The partition table is the same. This build was not checked on the
-Mini G yet.
+sources as his `firmware/`). The partition table is the same. Checked on the Mini G: XM in
+`ESPPLAY.WMF` 1.5.0i and `software/karabas_audius.spg`; XMZ, S3M, Doom and SMBVFS not yet.
 New against 2026.12.08-xm-duration:
 - XMZ and S3M modules are built while the file comes (`XMZ_STREAM_LOAD`, 0xAE, and a corrected
   `S3M_STREAM_LOAD`, 0xAD), without a copy of the whole module in the memory: `ESPPLAY.WMF` 1.5.0i;
