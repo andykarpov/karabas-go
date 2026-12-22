@@ -49,13 +49,20 @@ Read the manual of each core about what goes onto SD card #2.
   several, give the port: `flash.bat COM5`, `./flash.sh /dev/ttyACM1`
 - After a successful flash, remove the JP11 jumper, disconnect both USB-C cables
 
-The firmware in `firmware/esp32-s3/` (2026-12-08) is ZiFi32 of the fork of Alex Korochinskiy
+The firmware in `firmware/esp32-s3/` (2026-12-22) is ZiFi32 of the fork of Alex Korochinskiy
 ([git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-),
-based on tslabs/zx-evo `pentevo/esp32`), his `2026.12.08-xm-duration`: `main`
-[c056ba8](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/c056ba8) with the code of our
-PRs #1-#9, built by its `tools/build_release.py` (ESP-IDF v6.1, the Doom options, logs: errors only;
-his `firmware/` holds the older 2026.12.07-smb-abi1 build). The partition table is the same.
-New against 2026.12.06-ft:
+based on tslabs/zx-evo `pentevo/esp32`), his release `2026.12.15-quiet`: `main`
+[291e907](https://git.alexkorochinskiy.ru/alex/ZIFI32--ESP32-/src/commit/291e907) with the code of our
+PRs #1-#9, built by its `tools/build_release.py` (ESP-IDF v6.1, the Doom options, no logs; the same
+sources as his `firmware/`). The partition table is the same. This build was not checked on the
+Mini G yet.
+New against 2026.12.08-xm-duration:
+- XMZ and S3M modules are built while the file comes (`XMZ_STREAM_LOAD`, 0xAE, and a corrected
+  `S3M_STREAM_LOAD`, 0xAD), without a copy of the whole module in the memory: `ESPPLAY.WMF` 1.5.0i;
+- a separate executor of ELF modules with a PCM output for the Quake of Alex (`doc/quake-host.md`);
+- the logs of the firmware and of the bootloader are off (the console stays).
+
+New in 2026.12.08-xm-duration against 2026.12.06-ft:
 - asynchronous HTTP (`HTTP_ASYNC_*`, 0x30-0x33, his `doc/http-async.md`): a GET runs in a worker of
   its own and the other commands (spectrum, volume, pause, seek) answer meanwhile; the stream
   addresses and the covers of `software/karabas_audius.spg` 1.6.0 load this way;
@@ -131,7 +138,7 @@ Added to the plugins of WC Improved (`[PLUGINS]` of `WC/wc.ini`, right after `PL
 
 | Plugin | What | Files |
 |---|---|---|
-| `ESPPLAY.WMF` 1.4.0i | audio and tracker player on the ESP32 (Mini G), [andykarpov/espplay-wmf](https://github.com/andykarpov/espplay-wmf) | `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.m3u`, `.pls`, `.xm`, `.xmz`, `.s3m`, `.mod` |
+| `ESPPLAY.WMF` 1.5.0i | audio and tracker player on the ESP32 (Mini G), [andykarpov/espplay-wmf](https://github.com/andykarpov/espplay-wmf) | `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.m3u`, `.pls`, `.xm`, `.xmz`, `.s3m`, `.mod` |
 | `MOONPLAY.WMF` | MoonSound Player by Dimon v0.01: MoonBlaster on the OPL4 | `.mfm`, `.mwm` |
 | `VGMPLAY.WMF` | VGM player, Alex Korochinskiy, [VGMPLAY.WMF](https://git.alexkorochinskiy.ru/alex/VGMPLAY.WMF) v0.9.03-beta | `.vgm`, `.vgz` |
 | `SMBVFS.WMF` | the SD card as an SMB share over the ESP32 (Mini G), Alex Korochinskiy, [SAMBA-Server](https://git.alexkorochinskiy.ru/alex/SAMBA-Server) 86307a0 (MIT; libsmb2, LGPL-2.1: `WC/LICENSES`) | F10 menu |
@@ -218,7 +225,8 @@ plugin says that the ESP has no player.
 - Up to FLAC 48 kHz / 24 bit. The stock WC read the card at about 270 KB/s, and FLAC 96 kHz / 24 bit
   stuttered there.
 - Modules (the work of `XMPLAY.WMF` of Alex Korochinskiy, which the zip no longer has) need the ESP
-  firmware of 2026-12-08 or newer (its stream loaders of XM and MOD). The window shows the song name,
+  firmware of 2026-12-08 or newer (its stream loaders of XM and MOD); with the one of 2026-12-22 XMZ and
+  S3M are streamed too, so bigger ones fit. The window shows the song name,
   the tracker, channels / instruments / patterns, then the position, pattern, row, BPM, the time and
   the length of the song. One pass of the song, then the next file; S pauses; no seek or volume (the
   tracker of the ESP has none for the Z80). A module too big for the memory of the ESP (a 3.3 MB XM of

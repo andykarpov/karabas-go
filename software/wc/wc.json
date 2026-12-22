@@ -1,7 +1,7 @@
 {
   "comment": "software/wc.zip: Wild Commander Improved with the plugins of Karabas Go. make_wc_zip.py reads this file; every input is pinned by its sha256.",
-  "version": "1.11i-2026-12-11-kg8",
-  "date": [2026, 12, 11, 0, 0, 0],
+  "version": "1.11i-2026-12-11-kg9",
+  "date": [2026, 12, 22, 0, 0, 0],
   "base": {
     "url": "https://github.com/andrewinsidelazarev/Wild-Commander-Improved/releases/download/v1.11i-2026-12-11/Wild-Commander-Improved-v1.11i-2026-12-11.zip",
     "sha256": "e0574d396d2873c2c0b267bce5b16b643fc224a6a20b5d2417f7abc46ba87e1e"
@@ -23,9 +23,9 @@
     },
     {
       "path": "WC/ESPPLAY.WMF",
-      "what": "ESPPLAY 1.4.0i (andykarpov/espplay-wmf): MP3, WAV, OGG, FLAC, AAC, M4A, play lists and XM, XMZ, S3M, MOD on the ESP32",
-      "url": "https://github.com/andykarpov/espplay-wmf/releases/download/v1.4.0i/ESPPLAY.WMF",
-      "sha256": "69cb7fd2ccc306cf484f63c0c8c01991adde0656dae3e59bcbd476b134c9de35"
+      "what": "ESPPLAY 1.5.0i (andykarpov/espplay-wmf): MP3, WAV, OGG, FLAC, AAC, M4A, play lists and XM, XMZ, S3M, MOD on the ESP32",
+      "url": "https://github.com/andykarpov/espplay-wmf/releases/download/v1.5.0i/ESPPLAY.WMF",
+      "sha256": "0f477507d39c40eafa33e62cf8b8eea74210b013a7fc4ff3f767a7757d8e942d"
     },
     {
       "path": "WC/VGMPLAY.WMF",
