@@ -71,7 +71,7 @@ SDRAM, SD-карты, RTC и т. д.; Ctrl+Alt+Backspace запускает ег
 | `cores/` | ядра, `*.kg` (один файл для всех плат) |
 | `firmware/` | прошивка RP2040 для каждой платы; `esp32-s3/` — прошивка ESP32-S3 шилда Mini G |
 | `software/` | дополнительные файлы для ядер (`TBBLUE.FW` для ZX Next, `esxdos/NMI.SYS` браузера Bob Fossil, `esxdos/RTC.SYS`, плагины, Gopher-браузеры `karabas_gopher.spg` и `gopher_esp32.spg` для TS-Conf, `wc.zip` — Wild Commander Improved с плагинами плат (его собирает `wc/make_wc_zip.py`), `unicard/` — Unicard Manager для ядра Sharp MZ) |
-| `docs/go/`, `docs/mini/` | схемы (PDF), интерактивные BOM, рендеры; `docs/mini/revF_mod.md` — доработка тактирования FT812 на Mini rev.C, D, F; `docs/mini/revG2_mod.md` — доработка ~CS SDRAM на rev.G2 |
+| `docs/go/`, `docs/mini/` | схемы (PDF), интерактивные BOM, [карты прозвонки FPGA](#карты-прозвонки-fpga), рендеры; `docs/mini/revF_mod.md` — доработка тактирования FT812 на Mini rev.C, D, F; `docs/mini/revG2_mod.md` — доработка ~CS SDRAM на rev.G2 |
 | `pcb/go/`, `pcb/mini/` | гербер-файлы каждой ревизии, `PCB_CHANGELOG.md` |
 | `case/go/`, `case/mini/` | 3D-модели корпусов |
 
@@ -146,6 +146,36 @@ SDRAM, SD-карты, RTC и т. д.; Ctrl+Alt+Backspace запускает ег
 ![image](docs/mini/karabas-mini-shield-v4-disp-top.png)
 
 ![image](docs/mini/karabas-mini-shield-v4-disp-bot.png)
+
+### Карты прозвонки FPGA
+
+Для тех, кто паяет Spartan-6 вручную: контакты, которые нужно прозвонить мультиметром после его
+запайки, до установки остальных деталей ([как это делать](https://github.com/andykarpov/karabas-megabuzz/blob/master/HOWTO.md#прозвонка-спартана)). Они подсвечены в интерактивных
+BOM и отмечены красным на картах в PNG.
+
+Karabas Go:
+
+| Ревизия | ibom | Верх | Низ |
+| --- | --- | --- | --- |
+| A | [ibom](docs/go/karabas-go-revA-ibom.html) | [PNG](docs/go/karabas-go-revA-top-map.png) | [PNG](docs/go/karabas-go-revA-bottom-map.png) |
+| B | [ibom](docs/go/karabas-go-revB-ibom.html) | [PNG](docs/go/karabas-go-revB-top-map.png) | [PNG](docs/go/karabas-go-revB-bottom-map.png) |
+| B1 | [ibom](docs/go/karabas-go-revB1-ibom.html) | [PNG](docs/go/karabas-go-revB1-top-map.png) | [PNG](docs/go/karabas-go-revB1-bottom-map.png) |
+| B2 | [ibom](docs/go/karabas-go-revB2-ibom.html) | [PNG](docs/go/karabas-go-revB2-top-map.png) | [PNG](docs/go/karabas-go-revB2-bottom-map.png) |
+| B3 | [ibom](docs/go/karabas-go-revB3-ibom.html) | [PNG](docs/go/karabas-go-revB3-top-map.png) | [PNG](docs/go/karabas-go-revB3-bottom-map.png) |
+| B4 | [ibom](docs/go/karabas-go-revB4-ibom.html) | [PNG](docs/go/karabas-go-revB4-top-map.png) | [PNG](docs/go/karabas-go-revB4-bottom-map.png) |
+| C dev | [ibom](docs/go/karabas-go-revCdev-ibom.html) | [PNG](docs/go/karabas-go-revCdev-top-map.png) | [PNG](docs/go/karabas-go-revCdev-bottom-map.png) |
+
+Karabas Mini / Mini G:
+
+| Ревизия | ibom | Верх | Низ |
+| --- | --- | --- | --- |
+| C | [ibom](docs/mini/karabas-mini-revC-ibom.html) | [PNG](docs/mini/karabas-mini-revC-top-map.png) | [PNG](docs/mini/karabas-mini-revC-bottom-map.png) |
+| D | [ibom](docs/mini/karabas-mini-revD-ibom.html) | [PNG](docs/mini/karabas-mini-revD-top-map.png) | [PNG](docs/mini/karabas-mini-revD-bottom-map.png) |
+| F, F1 | [ibom](docs/mini/karabas-mini-revF-ibom.html) | [PNG](docs/mini/karabas-mini-revF-top-map.png) | [PNG](docs/mini/karabas-mini-revF-bottom-map.png) |
+| F3 | [ibom](docs/mini/karabas-mini-revF3-ibom.html) | [PNG](docs/mini/karabas-mini-revF3-top-map.png) | [PNG](docs/mini/karabas-mini-revF3-bottom-map.png) |
+| G | [ibom](docs/mini/karabas-mini-revG-ibom.html) | [PNG](docs/mini/karabas-mini-revG-top-map.png) | [PNG](docs/mini/karabas-mini-revG-bottom-map.png) |
+| G2 | [ibom](docs/mini/karabas-mini-revG2-ibom.html) | [PNG](docs/mini/karabas-mini-revG2-top-map.png) | [PNG](docs/mini/karabas-mini-revG2-bottom-map.png) |
+| G3 | [ibom](docs/mini/karabas-mini-revG3-ibom.html) | [PNG](docs/mini/karabas-mini-revG3-top-map.png) | [PNG](docs/mini/karabas-mini-revG3-bottom-map.png) |
 
 ## Исходники
 
