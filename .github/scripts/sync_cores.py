@@ -6,6 +6,8 @@
 # set, only raises the API rate limit).
 # A line of cores.json takes the file of a branch ("branch" + "path") or, with "release": <asset
 # name>, that asset of the latest GitHub release of the repo (for repos that do not commit the .kg).
+# A core that is not found (404: the repo, the release or the file is gone, e.g. a third-party repo
+# made private) is a warning, not a failure: the .kg in cores/ stays as it is.
 #
 # Usage: python3 .github/scripts/sync_cores.py [--only <file.kg>] [--dry-run]
 # Run from the root of the repo. Commits, does not push.
@@ -16,6 +18,7 @@ import os
 import struct
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 
 API = "https://api.github.com"
@@ -74,9 +77,10 @@ def main():
         cores = [c for c in cores if c["file"] == args.only]
         if not cores:
             sys.exit("%s is not in cores.json" % args.only)
-    changed, errors = 0, 0
+    changed, errors, missing = 0, 0, 0
     for c in cores:
         release = None
+        where = c["repo"]
         try:
             if "release" in c:
                 release = get("%s/repos/%s/releases/latest" % (API, c["repo"]))
@@ -88,8 +92,15 @@ def main():
             else:
                 where = "%s@%s:%s" % (c["repo"], c["branch"], c["path"])
                 data = get("%s/%s/%s/%s" % (RAW, c["repo"], c["branch"], c["path"]), binary=True)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                print("::warning::%s: %s: not found (404), skipped" % (c["file"], where))
+                missing += 1
+            else:
+                print("%s: %s: cannot download (%s)" % (c["file"], where, e))
+                errors += 1
+            continue
         except Exception as e:
-            where = locals().get("where") or c["repo"]
             print("%s: %s: cannot download (%s)" % (c["file"], where, e))
             errors += 1
             continue
@@ -127,7 +138,7 @@ def main():
         git("add", dst)
         git("commit", "-q", "-m", msg)
         changed += 1
-    print("%d core(s) updated, %d problem(s)" % (changed, errors))
+    print("%d core(s) updated, %d not found, %d problem(s)" % (changed, missing, errors))
     if errors:
         sys.exit(1)
 
