@@ -71,7 +71,7 @@ with these cores:
 | `cores/` | the cores, `*.kg` (one file for all the boards) |
 | `firmware/` | the RP2040 firmware of each board; `esp32-s3/` the ESP32-S3 of the Mini G shield |
 | `software/` | extra files for the cores (`TBBLUE.FW` of ZX Next, `esxdos/NMI.SYS` of the Bob Fossil browser, `esxdos/RTC.SYS`, plugins, the Gopher browsers `karabas_gopher.spg` and `gopher_esp32.spg` for TS-Conf, `wc.zip` Wild Commander Improved with the plugins of the boards (`wc/make_wc_zip.py` makes it), `unicard/` the Unicard Manager of the Sharp MZ core) |
-| `docs/go/`, `docs/mini/` | schematics (PDF), interactive BOMs, renders; `docs/mini/revF_mod.md` the FT812 clock mod of Mini rev.C, D, F; `docs/mini/revG2_mod.md` the SDRAM ~CS mod of rev.G2 |
+| `docs/go/`, `docs/mini/` | schematics (PDF), interactive BOMs, [FPGA continuity maps](#fpga-continuity-maps), renders; `docs/mini/revF_mod.md` the FT812 clock mod of Mini rev.C, D, F; `docs/mini/revG2_mod.md` the SDRAM ~CS mod of rev.G2 |
 | `pcb/go/`, `pcb/mini/` | gerbers of each revision, `PCB_CHANGELOG.md` |
 | `case/go/`, `case/mini/` | 3D enclosure models |
 
@@ -146,6 +146,36 @@ Shield for the v4 shield with a dot matrix display (3rd floor):
 ![image](docs/mini/karabas-mini-shield-v4-disp-top.png)
 
 ![image](docs/mini/karabas-mini-shield-v4-disp-bot.png)
+
+### FPGA continuity maps
+
+For those who solder the Spartan-6 by hand: the pads to probe with a multimeter after soldering it,
+before the other parts ([how to do it](https://github.com/andykarpov/karabas-megabuzz/blob/master/HOWTO.en.md#checking-the-spartan-with-a-multimeter)). They are highlighted in the interactive BOMs and
+marked in red on the PNG maps.
+
+Karabas Go:
+
+| Revision | ibom | Top | Bottom |
+| --- | --- | --- | --- |
+| A | [ibom](docs/go/karabas-go-revA-ibom.html) | [PNG](docs/go/karabas-go-revA-top-map.png) | [PNG](docs/go/karabas-go-revA-bottom-map.png) |
+| B | [ibom](docs/go/karabas-go-revB-ibom.html) | [PNG](docs/go/karabas-go-revB-top-map.png) | [PNG](docs/go/karabas-go-revB-bottom-map.png) |
+| B1 | [ibom](docs/go/karabas-go-revB1-ibom.html) | [PNG](docs/go/karabas-go-revB1-top-map.png) | [PNG](docs/go/karabas-go-revB1-bottom-map.png) |
+| B2 | [ibom](docs/go/karabas-go-revB2-ibom.html) | [PNG](docs/go/karabas-go-revB2-top-map.png) | [PNG](docs/go/karabas-go-revB2-bottom-map.png) |
+| B3 | [ibom](docs/go/karabas-go-revB3-ibom.html) | [PNG](docs/go/karabas-go-revB3-top-map.png) | [PNG](docs/go/karabas-go-revB3-bottom-map.png) |
+| B4 | [ibom](docs/go/karabas-go-revB4-ibom.html) | [PNG](docs/go/karabas-go-revB4-top-map.png) | [PNG](docs/go/karabas-go-revB4-bottom-map.png) |
+| C dev | [ibom](docs/go/karabas-go-revCdev-ibom.html) | [PNG](docs/go/karabas-go-revCdev-top-map.png) | [PNG](docs/go/karabas-go-revCdev-bottom-map.png) |
+
+Karabas Mini / Mini G:
+
+| Revision | ibom | Top | Bottom |
+| --- | --- | --- | --- |
+| C | [ibom](docs/mini/karabas-mini-revC-ibom.html) | [PNG](docs/mini/karabas-mini-revC-top-map.png) | [PNG](docs/mini/karabas-mini-revC-bottom-map.png) |
+| D | [ibom](docs/mini/karabas-mini-revD-ibom.html) | [PNG](docs/mini/karabas-mini-revD-top-map.png) | [PNG](docs/mini/karabas-mini-revD-bottom-map.png) |
+| F, F1 | [ibom](docs/mini/karabas-mini-revF-ibom.html) | [PNG](docs/mini/karabas-mini-revF-top-map.png) | [PNG](docs/mini/karabas-mini-revF-bottom-map.png) |
+| F3 | [ibom](docs/mini/karabas-mini-revF3-ibom.html) | [PNG](docs/mini/karabas-mini-revF3-top-map.png) | [PNG](docs/mini/karabas-mini-revF3-bottom-map.png) |
+| G | [ibom](docs/mini/karabas-mini-revG-ibom.html) | [PNG](docs/mini/karabas-mini-revG-top-map.png) | [PNG](docs/mini/karabas-mini-revG-bottom-map.png) |
+| G2 | [ibom](docs/mini/karabas-mini-revG2-ibom.html) | [PNG](docs/mini/karabas-mini-revG2-top-map.png) | [PNG](docs/mini/karabas-mini-revG2-bottom-map.png) |
+| G3 | [ibom](docs/mini/karabas-mini-revG3-ibom.html) | [PNG](docs/mini/karabas-mini-revG3-top-map.png) | [PNG](docs/mini/karabas-mini-revG3-bottom-map.png) |
 
 ## Sources
 
